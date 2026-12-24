@@ -1,4 +1,4 @@
-[← 上一篇：第十一章 状态耦合与反身性批判](../chapters/11-state-coupling-and-reflexivity.md) · [返回总目录](../README.md) · [下一篇：附录 B 日常高纤维工作工具箱 →](./appendix-b-decision-toolkit.md)
+[← 上一篇：第十一章 假释法官的午餐迷雾与卡尔·波普尔的断头台](../chapters/11-state-coupling-and-reflexivity.md) · [返回总目录](../README.md) · [下一篇：附录 B 日常高纤维工作工具箱 →](./appendix-b-decision-toolkit.md)
 
 ---
 
@@ -62,4 +62,4 @@
 
 ---
 
-[← 上一篇：第十一章 状态耦合与反身性批判](../chapters/11-state-coupling-and-reflexivity.md) · [返回总目录](../README.md) · [下一篇：附录 B 日常高纤维工作工具箱 →](./appendix-b-decision-toolkit.md)
+[← 上一篇：第十一章 假释法官的午餐迷雾与卡尔·波普尔的断头台](../chapters/11-state-coupling-and-reflexivity.md) · [返回总目录](../README.md) · [下一篇：附录 B 日常高纤维工作工具箱 →](./appendix-b-decision-toolkit.md)

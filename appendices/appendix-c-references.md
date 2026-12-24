@@ -2,11 +2,11 @@
 
 ---
 
-# 附录 C　研究依据、经典著作与原文核查索引
+# 附录 C　研究依据、历史档案与经典著作核查索引
 
-下列条目按主题模块编排，涵盖全书各章引用的 **31 项** 医学、遗传学、认知心理学、人机交互、经济学现场实验及政治经济学与哲学经典文献。正文中带方括号的编号（如 `〔01〕`）可直接定位至本附录对应条目。
+下列条目按主题模块编排，完整收录了全书各章引用的 **46 项** 遗传学、内分泌医学、认知神经科学、人机交互、教育经济学随机对照试验、事故调查报告以及人类学与科学哲学经典著作。正文中带方括号的编号（如 `〔01〕`、`〔33〕`）可直接定位至本附录对应条目。
 
-> **方法论与校勘说明**：部分学术期刊的正式出版页面需机构订阅权限，本索引同时列出了可用的公开全文版本（PMC、arXiv、SSRN、NBER 或作者主页 PDF）、数据库记录（PubMed）或官方监管文件入口。工作论文与会议论文均已如实标注。**各篇文献仅用于支撑其特定实验或调查条件下的局部发现；本书构建的整体“认知胰岛素抵抗”理论映射与“高膳食纤维 AI”产品框架，仍属于建立在这些局部线索之上的跨学科讨论与推演。**
+> **方法论与校勘说明**：部分学术期刊的正式出版页面需机构订阅权限，本索引同时列出了可用的公开全文版本（PMC、arXiv、SSRN、NBER 或作者主页 PDF）、数据库记录（PubMed）或官方调查档案入口。工作论文与会议论文均已如实标注。**各篇文献仅用于支撑其特定实验、历史调查或队列条件下的局部发现；本书构建的整体“认知胰岛素抵抗”理论映射与“高膳食纤维 AI”产品框架，仍属于建立在这些实证线索与历史自然实验之上的跨学科讨论与推演。**
 
 ---
 
@@ -21,7 +21,7 @@
 <a id="ref-02"></a>
 **〔02〕 Vendelbo 等 · 2012 · *American Journal of Physiology – Endocrinology and Metabolism***  
 [Insulin resistance after a 72-h fast is associated with impaired AS160 phosphorylation and accumulation of lipid and glycogen in human skeletal muscle](https://doi.org/10.1152/ajpendo.00207.2011)  
-核对重点：8 名健康受试者的随机交叉设计，比较 72 小时禁食与 10 小时隔夜禁食条件下骨骼肌胰岛素敏感性变化与脂肪氧化切换（区分短期生理性适应与慢性病理性抵抗）。  
+核对重点：8 名健康受试者的随机交叉设计，比较 72 小时禁食与 10 小时隔夜禁食条件下骨骼肌胰岛素敏感性变化与脂肪氧化切换（区分短期生理性保护适应与慢性病理性抵抗）。  
 入口：[DOI 原文](https://doi.org/10.1152/ajpendo.00207.2011) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/22028408/)
 
 <a id="ref-03"></a>
@@ -54,11 +54,11 @@
 <a id="ref-07"></a>
 **〔07〕 Bastani 等 · 2025 · *PNAS* · 班级随机现场试验**  
 [Generative AI without guardrails can harm learning: Evidence from high school mathematics](https://doi.org/10.1073/pnas.2422633122)  
-核对重点：表 1 提供标准化成绩差异，正文报告相对百分比变化（GPT Base 练习相对高 48%、无 AI 闭卷考试相对低 17%；GPT Tutor 练习相对高 127%、无 AI 考试差异不显著）。注意 2,848 为学生—课次观测数，受试高中生近千人。  
+核对重点：表 1 提供标准化成绩差异，正文报告相对百分比变化（GPT Base 练习相对高 48%、无 AI 闭卷考试相对低 17%；GPT Tutor 练习相对高 127%、无 AI 考试差异不显著）。注意 2,848 为学生—课次观测数，受试土耳其高中生近千人。  
 入口：[PMC 免费全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/) · [作者公开 PDF](https://hamsabastani.github.io/education_llm.pdf) · [官方勘误（仅修正作者单位信息）](https://doi.org/10.1073/pnas.2518204122)
 
 <a id="ref-08"></a>
-**〔08〕 Kestin 等 · 2025 · *Scientific Reports* · 大学物理课程随机交叉试验**  
+**〔08〕 Kestin 等 · 2025 · *Scientific Reports* · 哈佛大学物理课程随机交叉试验**  
 [AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting](https://doi.org/10.1038/s41598-025-97652-6)  
 核对重点：核查方法部分的纳入学生人数（194 人）与结果部分的课后测验表现；注意区分受试人数与跨课次测验观测记录条数，试验周期覆盖两次课。  
 入口：[Nature 期刊全文](https://www.nature.com/articles/s41598-025-97652-6) · [PMC 免费全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/)
@@ -110,7 +110,7 @@
 <a id="ref-15"></a>
 **〔15〕 Beane · 2019 正式卷期（2018 在线发表）· *Administrative Science Quarterly***  
 [Shadow Learning: Building Robotic Surgical Skill When Approved Means Fail](https://doi.org/10.1177/0001839217751692)  
-核对重点：历时两年、五个现场蹲点及美国 13 家教学医院访谈的机器人微创手术培训民族志，揭示自动化技术如何挤压传统边缘参与式学徒制并迫使少数新人转向非正式“影子学习”。  
+核对重点：历时两年、五个现场蹲点及美国 13 家教学医院访谈的机器人微创手术培训民族志，揭示达芬奇手术机器人如何挤压传统边缘参与式学徒制并迫使少数新人转向非正式“影子学习”。  
 入口：[SAGE 期刊页](https://journals.sagepub.com/doi/10.1177/0001839217751692) · [作者面向医疗管理者的延伸解读](https://www.physicianleaders.org/pages/articles/learning-to-work-with-intelligent-machines)
 
 <a id="ref-16"></a>
@@ -149,13 +149,13 @@
 <a id="ref-21"></a>
 **〔21〕 van de Pol、Volman 与 Beishuizen · 2010 · *Educational Psychology Review* · 综述**  
 [Scaffolding in Teacher–Student Interaction: A Decade of Research](https://doi.org/10.1007/s10648-010-9127-6)  
-核对重点：动态教学支架的三大核心特征——状态响应性（Contingency）、渐进撤除（Fading）与认知责任移交（Transfer of Responsibility）。  
+核对重点：动态教学支架（源自 Wood, Bruner & Ross 1976 及 Vygotsky 最近发展区传统）的三大核心特征——状态响应性（Contingency）、渐进撤除（Fading）与认知责任移交（Transfer of Responsibility）。  
 入口：[Springer 开放获取全文](https://link.springer.com/article/10.1007/s10648-010-9127-6)
 
 <a id="ref-22"></a>
 **〔22〕 Makransky、Shiwalia、Herlau 与 Blurton · 2025 · *Educational Psychology Review***  
 [Beyond the “Wow” Factor: Using Generative AI for Increasing Generative Sense-Making](https://doi.org/10.1007/s10648-025-10039-x)  
-核对重点：研究二（丹麦高中实验，234 人入组，173 人完成 1–2 周后随访）的方法与表 2 数据（ChatTutor 5.59 vs 通用 ChatGPT 4.47 vs 重读课件 5.30，及主观愉悦度差异）。  
+核对重点：研究二（丹麦高中实验，234 人入组，173 人完成 1–2 周后随访）的方法与表 2 数据（ChatTutor 5.59 vs 通用 ChatGPT 4.47 vs 重读课件 5.30，及主观愉悦度差异）；并可参照 Chase, Chin, Oppezzo & Schwartz (2009) 关于 *Betty's Brain* 与“门徒效应（Protégé Effect）”的前置奠基研究。  
 入口：[Springer 开放获取全文](https://link.springer.com/article/10.1007/s10648-025-10039-x)
 
 ---
@@ -219,6 +219,102 @@
 *The Grasshopper: Games, Life and Utopia*（中译本：《蚱蜢：游戏、生命与乌托邦》）  
 核对重点：关于“玩游戏即自愿去克服非必要的障碍（the voluntary attempt to overcome unnecessary obstacles）”的经典哲学界定，以及当自动化消灭一切工具性匮乏（乌托邦）后，人类意义感如何寄托于自设约束的技艺活动。  
 入口：[Broadview Press 学术版主页](https://broadviewpress.com/product/the-grasshopper-third-edition/) · [斯坦福哲学百科“体育哲学”词条解读](https://plato.stanford.edu/entries/sport/)
+
+---
+
+## 八、 第二版新增：历史自然实验、事故调查与经典实证档案
+
+<a id="ref-32"></a>
+**〔32〕 Zimmet、Taft、Guinea、Guthrie 与 Thoma · 1977 · *Diabetologia* · 太平洋瑙鲁流行病学调查**  
+[The high prevalence of diabetes mellitus on a central Pacific island](https://doi.org/10.1007/BF01219702)  
+核对重点：序言引述的 1975 年瑙鲁磷酸盐暴富与西化饮食转型后的糖尿病爆发实证（调查显示成年人群糖尿病患病率达 34.4%，50–59 岁年龄段突破 54%）。  
+入口：[Springer DOI](https://doi.org/10.1007/BF01219702) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/873088/)
+
+<a id="ref-33"></a>
+**〔33〕 Schulz、Bennett、Ravussin 等 · 2006 · *Diabetes Care* · 美墨皮马印第安人跨境自然实验**  
+[Effects of Traditional and Western Environments on Prevalence of Type 2 Diabetes in Pima Indians in Mexico and the U.S.](https://doi.org/10.2337/dc06-0138)  
+核对重点：第 1 章开篇自然实验；遗传背景高度一致的两支皮马人群中，生活在现代西化环境的美国亚利桑那皮马人年龄性别标化 2 型糖尿病患病率约为 **38%**，而保持高体力传统农耕与高纤维饮食的墨西哥索诺拉州迈科巴（Maycoba）皮马人患病率仅为 **6.9%**。  
+入口：[ADA 期刊全文](https://diabetesjournals.org/care/article/29/8/1866/28612/Effects-of-Traditional-and-Western-Environments-on) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/16873794/)
+
+<a id="ref-34"></a>
+**〔34〕 Maguire 等 · 2000 · *PNAS* · 伦敦出租车司机海马体结构可塑性研究**  
+[Navigation-related structural change in the hippocampi of taxi drivers](https://doi.org/10.1073/pnas.070039597)  
+核对重点：经历数年“The Knowledge”高摩擦空间记忆训练的伦敦持牌出租车司机，其右侧后海马体灰质体积显著大于对照组，且与执业年限正相关。  
+入口：[PNAS 全文](https://www.pnas.org/doi/10.1073/pnas.070039597) · [PMC 免费全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC18253/)
+
+<a id="ref-35"></a>
+**〔35〕 Dahmani 与 Bohbot · 2020 · *Scientific Reports* · GPS 依赖与空间记忆纵向追踪**  
+[Habitual use of GPS negatively impacts spatial memory during self-guided navigation](https://doi.org/10.1038/s41598-020-62877-0)  
+核对重点：排除基线方向感差异后，终身累计 GPS 使用量与无辅助空间认知地图构建能力负相关，且三年纵向随访证实重度 GPS 使用伴随更陡峭的海马体依赖型空间记忆下滑。  
+入口：[Nature 期刊全文](https://www.nature.com/articles/s41598-020-62877-0) · [PMC 免费全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC7156656/)
+
+<a id="ref-36"></a>
+**〔36〕 Sparrow、Liu 与 Wegner · 2011 · *Science* · “谷歌效应”经典实验**  
+[Google Effects on Memory: Cognitive Consequences of Having Information at Our Fingertips](https://doi.org/10.1126/science.1207745)  
+核对重点：四项实验证明，当人们预期信息已被电脑保存随时可查时，对信息内容本身的记忆保留率显著降低，而对“信息存放在哪个文件夹位置”的检索指针记忆显著增强。  
+入口：[Science DOI](https://doi.org/10.1126/science.1207745) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/21764755/)
+
+<a id="ref-37"></a>
+**〔37〕 美国国家运输安全委员会（NTSB）· 1997 · 海事事故官方调查报告 `NTSB/MAR-97/01`**  
+*Grounding of the Panamanian Passenger Ship Royal Majesty on Rose and Crown Shoal near Nantucket, Massachusetts, June 10, 1995*  
+核对重点：第 2 章核心案例；驶离百慕大 52 分钟后 GPS 天线松脱静默转入航位推算（DR）模式，舰桥军官在长达 34 小时内因自动化自满忽略浮标、雷达、渔船呼叫与测深仪异常，偏航 17 海里搁浅。  
+入口：[MIT 人因工程档案库 NTSB 报告全文 PDF](https://sunnyday.mit.edu/accidents/royalmajesty.pdf)
+
+<a id="ref-38"></a>
+**〔38〕 Kearns、Schmidt 与 Glantz · 2016 · *JAMA Internal Medicine* · 糖业内部档案调查**  
+[Sugar Industry and Coronary Heart Disease Research: A Historical Analysis of Internal Industry Documents](https://doi.org/10.1001/jamainternmed.2016.5394)  
+核对重点：第 3 章引述的“226 号课题（Project 226）”档案揭秘——1965 年糖业研究基金会出资赞助并审阅哈佛营养学家于 1967 年发表在 *NEJM* 上的综述，淡化蔗糖危害并将冠心病归咎于脂肪与胆固醇。  
+入口：[PMC 免费全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC5099084/) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/27617709/)
+
+<a id="ref-39"></a>
+**〔39〕 Rozenblit 与 Keil · 2002 · *Cognitive Science* · “解释深度错觉”奠基实验**  
+[The misunderstood limits of folk science: an illusion of explanatory depth](https://doi.org/10.1207/s15516709cog2605_1)  
+核对重点：第 4 章引述的耶鲁大学抽水马桶、拉链、弹子锁与车速表因果机制绘图实验，揭示人类极易将“日常接触的熟悉感”高估为“对内部因果机制的真实掌握”。  
+入口：[PMC 免费全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC3062901/) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/21442007/)
+
+<a id="ref-40"></a>
+**〔40〕 Festinger、Riecken 与 Schachter · 1956 · *University of Minnesota Press* · 认知失调田野经典**  
+*When Prophecy Fails: A Social and Psychological Study of a Modern Group That Predicted the Destruction of the World*（中译本：《当预言失败时》）  
+核对重点：第 5 章引述的 1954 年 12 月 21 日芝加哥飞碟末日洪水预言破产事件；揭示当投入重注的信念遭遇铁证证伪时，一套及时的事后合理化解释如何消除认知失调并反而强化传教狂热。  
+入口：[Internet Archive 馆藏记录](https://archive.org/details/whenprophecyfail00fest) · [WorldCat 书目](https://search.worldcat.org/title/265600)
+
+<a id="ref-41"></a>
+**〔41〕 Bainbridge · 1983 · *Automatica* 及 法国民航安全调查分析局（BEA）· 2012 · 法航 447 最终调查报告**  
+- Lisanne Bainbridge (1983), [Ironies of Automation](https://doi.org/10.1016/0005-1098(83)90046-8), *Automatica*, 19(6), 775–779.  
+- BEA (2012), *Final Report on the accident on 1st June 2009 to the Airbus A330-203 registered F-GZCP operated by Air France flight AF 447 Rio de Janeiro – Paris*.  
+核对重点：第 7 章核心案例；高空皮托管结冰引发自动驾驶断开后，长期脱离高空手动操纵回路的机组在惊吓效应下持续向后拉杆，在长达 3 分 30 秒（02:10:51 至 02:14:28 UTC）的失速警报中未能识别气动失速状态。  
+入口：[Bainbridge 论文公开 PDF](https://ckrybus.com/static/papers/Bainbridge_1983_Automatica.pdf) · [BEA 官方最终报告全文 PDF](https://bea.aero/docspa/2009/f-cp090601.en/pdf/f-cp090601.en.pdf)
+
+<a id="ref-42"></a>
+**〔42〕 Eng、Kleinman、Singh、Singh 与 Raufman · 1992 · *Journal of Biological Chemistry* · 希拉毒蜥 Exendin-4 发现论文**  
+[Isolation and characterization of exendin-4, an exendin-3 analogue, from Heloderma suspectum venom](https://doi.org/10.1016/S0021-9258(18)42531-8)  
+核对重点：第 8 章引述约翰·恩格从美国西南荒漠希拉毒蜥毒液中分离出 39 氨基酸多肽 Exendin-4，开启长效 GLP-1 受体激动剂研发史。  
+入口：[JBC 开放全文](https://www.jbc.org/article/S0021-9258(18)42531-8/pdf) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/1313797/)
+
+<a id="ref-43"></a>
+**〔43〕 Fothergill、Guo、Howard……与 Kevin D. Hall · 2016 · *Obesity* · 《超级减肥王》六年后代谢追踪**  
+[Persistent metabolic adaptation 6 years after “The Biggest Loser” competition](https://doi.org/10.1002/oby.21538)  
+核对重点：追踪 14 名依靠极端节食与高强度训练大幅减重的参赛者，六年后绝大多数显著反弹，且静息基础代谢率仍持续被压低约 500 千卡/天。  
+入口：[PMC 免费全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC4989512/) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/27136388/)
+
+<a id="ref-44"></a>
+**〔44〕 Castro 等 · 2019 · *Transportation Research Interdisciplinary Perspectives* · 欧洲七城 PASTA 电助力单车研究**  
+[Physical activity of electric bicycle users compared to conventional bicycle users and non-cyclists: Insights based on health and transport data from an online survey in seven European cities](https://doi.org/10.1016/j.trip.2019.100017)  
+核对重点：第 9 章核心原型依据；覆盖欧洲七座城市逾万名受访者，力矩传感电助力单车用户因单程骑行距离更长（9.4 公里 vs 传统单车 4.8 公里），每周总身体活动量达 **4,463 MET-分钟/周**（传统单车用户为 **4,085 MET-分钟/周**）。  
+入口：[ScienceDirect 开放获取全文](https://www.sciencedirect.com/science/article/pii/S259019821930017X)
+
+<a id="ref-45"></a>
+**〔45〕 Deslauriers、McCarty、Miller、Callaghan 与 Kestin · 2019 · *PNAS* · 哈佛物理课“实际学习 vs 主观学习感”实验**  
+[Measuring actual learning versus feeling of learning in response to being actively engaged in the classroom](https://doi.org/10.1073/pnas.1821936116)  
+核对重点：第 10 章开篇实验（并可补充参照第 9 章提及的 Fischhoff & Beyth 1975 尼克松访华后见之明偏见实验）；149 名哈佛物理本科生随机交叉对比显示，高摩擦主动学习组的客观考试成绩显著更高，但学生的“主观学习感”与课堂喜爱度评分却显著低于听明星讲师丝滑被动讲授组。  
+入口：[PNAS 全文](https://www.pnas.org/doi/10.1073/pnas.1821936116) · [PMC 免费全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC6765278/)
+
+<a id="ref-46"></a>
+**〔46〕 Danziger、Levav 与 Avnaim-Pesso · 2011 · *PNAS* 及 Weinshall-Margel 与 Shapard · 2011 · *PNAS* · 假释法官餐前判决与排期混杂之争**  
+- Shai Danziger, Jonathan Levav, & Liora Avnaim-Pesso (2011), [Extraneous factors in judicial decisions](https://doi.org/10.1073/pnas.1018033108), *PNAS*, 108(17), 6889–6892.  
+- Keren Weinshall-Margel & John Shapard (2011), [Overlooked factors in the analysis of parole decisions](https://doi.org/10.1073/pnas.1110910108), *PNAS*, 108(42), E833.  
+核对重点：第 11 章开篇双幕悬案；原研究报告餐前假释批准率从约 65% 跌至接近 0%，后续方法论复盘揭示无律师代理囚犯及弱胜算案件被非随机排在时段末尾的严重混杂偏差。  
+入口：[Danziger 原文 PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC3084045/) · [Weinshall-Margel 反驳全文 PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC3198355/)
 
 ---
 

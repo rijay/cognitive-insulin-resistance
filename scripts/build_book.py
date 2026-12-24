@@ -10,26 +10,26 @@ import sys
 REPO_DIR = pathlib.Path(__file__).resolve().parent.parent
 
 SECTIONS: list[tuple[str, str, str]] = [
-    ("ch-00", "序言　两次历史性的“前提大颠倒”与本书的方法论契约", "chapters/00-preface.md"),
-    ("vol-1", "第一卷　演化错配与超级数字糖厂", ""),
-    ("ch-01", "第一章　从能量稀缺到答案充裕：代谢类比的起点与医学边界", "chapters/01-evolutionary-mismatch.md"),
-    ("ch-02", "第二章　认知吝啬鬼的失配：卸载、代偿与“抵抗”的三重分野", "chapters/02-cognitive-offloading.md"),
-    ("ch-03", "第三章　超级数字糖厂：叙事果糖、极乐点算法与《甜与权力》的重演", "chapters/03-digital-sugar-empire.md"),
-    ("vol-2", "第二卷　认知代谢综合征：八大症候与正反实证", ""),
-    ("ch-04", "第四章　外挂虚胖与内核肌少：交付膨胀、耐力滑坡与虚假精通感", "chapters/04-clinical-syndromes-skill-grit.md"),
-    ("ch-05", "第五章　创意多囊与决断糖尿病：想法过载、行动糖基化与反证脱敏", "chapters/05-clinical-syndromes-pcos-belief.md"),
-    ("ch-06", "第六章　群体趋同、学徒断层与发育风险：组织与代际的隐性账单", "chapters/06-collective-and-structural-risks.md"),
-    ("vol-3", "第三卷　分工哲学与高膳食纤维 AI 设计学", ""),
-    ("ch-07", "第七章　如果 AI 永远在线：最强反驳、监督悖论与阶层体态大反转", "chapters/07-division-of-cognitive-labor.md"),
-    ("ch-08", "第八章　三条自救路线：反人性自律、心智版 GLP-1 与认知食欲的解剖", "chapters/08-three-escape-routes.md"),
-    ("ch-09", "第九章　高膳食纤维 AI 的核心架构：力矩传感电助力与六大交互机制", "chapters/09-high-fiber-mechanisms.md"),
-    ("ch-10", "第十章　好药苦口与商业悖论：用户留存、适当依赖与游戏的社会契约", "chapters/10-commercial-paradox-and-metrics.md"),
-    ("vol-4", "第四卷　动态人类与反身性审视", ""),
-    ("ch-11", "第十一章　状态耦合与反身性批判：生理节律、恢复窗口及本书自身的盲点", "chapters/11-state-coupling-and-reflexivity.md"),
+    ("ch-00", "序言　赤道磷酸盐岛的奇迹与法老塔姆斯的预言", "chapters/00-preface.md"),
+    ("vol-1", "第一卷　丰裕的背叛：演化错配与超级数字糖厂", ""),
+    ("ch-01", "第一章　两条河流与同一副基因：从皮马人的自然实验到答案充裕时代", "chapters/01-evolutionary-mismatch.md"),
+    ("ch-02", "第二章　记账员库辛的泥板与偏航十七海里的邮轮：认知卸载的失配史", "chapters/02-cognitive-offloading.md"),
+    ("ch-03", "第三章　超级数字糖厂：从曼彻斯特的甜红茶、奥利奥实验室到凌晨两点的微短剧", "chapters/03-digital-sugar-empire.md"),
+    ("vol-2", "第二卷　心智的临床切片：八大症候与正反实证", ""),
+    ("ch-04", "第四章　太空舱里的萎缩肌肉与抽水马桶之谜：虚胖的产出、崩塌的耐力与虚假精通", "chapters/04-clinical-syndromes-skill-grit.md"),
+    ("ch-05", "第五章　达尔文的二十二年抽屉与芝加哥的飞碟冬夜：创意多囊、决断瘫痪与反证抵抗", "chapters/05-clinical-syndromes-pcos-belief.md"),
+    ("ch-06", "第六章　大麦克香蕉的灭绝与手术室角落的住院医：群体趋同、学徒断层与少年前额叶", "chapters/06-collective-and-structural-risks.md"),
+    ("vol-3", "第三卷　重塑游戏规则：分工边界与高膳食纤维 AI", ""),
+    ("ch-07", "第七章　最后一把计算尺与法航 447 号的失速警报：永恒在线时代的不可让渡主权", "chapters/07-division-of-cognitive-labor.md"),
+    ("ch-08", "第八章　希拉毒蜥的唾液与《超级减肥王》的反弹：三条自救路线与认知食欲", "chapters/08-three-escape-routes.md"),
+    ("ch-09", "第九章　阿尔卑斯山脚的电助力单车：力矩传感器与高膳食纤维 AI 的六把手术刀", "chapters/09-high-fiber-mechanisms.md"),
+    ("ch-10", "第十章　哈佛物理课的错觉与深蓝之后的国际象棋繁荣：突破良药苦口的商业悖论", "chapters/10-commercial-paradox-and-metrics.md"),
+    ("vol-4", "第四卷　血肉之躯与反身性审判", ""),
+    ("ch-11", "第十一章　假释法官的午餐迷雾与卡尔·波普尔的断头台：疲惫的肉身及本书自身的盲点", "chapters/11-state-coupling-and-reflexivity.md"),
     ("vol-app", "附录与工具箱", ""),
-    ("app-a", "附录 A　怎样检验“认知抵抗”假说：可证伪实验方案", "appendices/appendix-a-experimental-protocol.md"),
+    ("app-a", "附录 A　怎样检验“认知抵抗”假说：四组随机对照纵向试验方案", "appendices/appendix-a-experimental-protocol.md"),
     ("app-b", "附录 B　日常高纤维工作工具箱：预测对账卡、控糖协议与团队防趋同清单", "appendices/appendix-b-decision-toolkit.md"),
-    ("app-c", "附录 C　研究依据、经典著作与原文核查索引", "appendices/appendix-c-references.md"),
+    ("app-c", "附录 C　研究依据、历史档案与经典著作核查索引（46 项完整文献）", "appendices/appendix-c-references.md"),
 ]
 
 
@@ -121,11 +121,11 @@ def build_full_book() -> pathlib.Path:
 
 **当答案比饥饿更容易解除，人类如何保卫独立判断、创造力与自我修正的能力？**
 
-作者：**王晖** · 2026 年 12 月（单文件全书合集版）
+作者：**王晖** · 2026 年 12 月（第二版 · 历史叙事与实证增订全书合集版）
 
-> 工业化让许多人即使很少运动，也能获得充足的热量；生成式 AI 让人即使很少亲自推演，也能获得一份体面的分析。  
-> 前一种变化让我们在付出几代人代谢疾病的代价后才意识到：**肌肉做功有独立于获取食物的生理价值。**  
-> 后一种变化正在不到半代人的时间里迫使我们追问：**思考的摩擦过程中，究竟有哪些东西是“直接拿到一份正确答案”永远无法替代的？**
+> 一万年前，智人以为自己驯化了小麦，却在不知不觉中用椎间盘突出和单调的劳作替小麦打工；  
+> 两百年前，工业化让人类第一次不必流汗就能吞咽精制蔗糖，却在三代人之后迎来了胰岛素抵抗的全球流行；  
+> 今天，生成式 AI 让我们不必经历困惑就能在十秒钟内拿到一份无懈可击的分析——这究竟是一场伟大的心智解放，还是人类前额叶正面临的第二次“丰裕陷阱”？
 
 ---
 
