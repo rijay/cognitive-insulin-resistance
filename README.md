@@ -24,7 +24,7 @@
 - **一气呵成精读全书**：[📘 `FULL_BOOK.md`（单文件全书合集版）](./FULL_BOOK.md)
 - **按卷分章阅读**：见下方完整目录
 - **主题分享演示稿（19 页精选经典案例版）**：
-  - [📊 可编辑 PowerPoint（`slides/答案之后_分享演示.pptx`）](./slides/答案之后_分享演示.pptx)
+  - [📊 可编辑 PowerPoint（`slides/认知胰岛素抵抗_分享演示.pptx`）](./slides/认知胰岛素抵抗_分享演示.pptx)
   - [🖥️ 网页全屏交互演示（`slides/index.html`）](./slides/index.html)
   - [🎙️ 逐页分享讲稿提纲（`slides/SPEAKER_GUIDE.md`）](./slides/SPEAKER_GUIDE.md)
 
