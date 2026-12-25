@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>答案之后：AI 时代，我们怎样保住判断力</title>
+  <style>
+    :root {
+      --bg-paper: #F7F8FA;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #EEF2F9;
+      --bg-ink: #0F172A;
+      --bg-ink-elevated: #1E293B;
+      --text-primary: #111827;
+      --text-muted: #4B5563;
+      --text-on-ink: #F8FAFC;
+      --text-on-ink-muted: #CBD5E1;
+      --line-subtle: #DAE0EB;
+      --line-on-ink: #334155;
+      --accent-blue: #1D4ED8;
+      --accent-blue-light: #93C5FD;
+      --accent-teal: #047857;
+      --accent-amber: #B45309;
+      --accent-red: #B91C1C;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      --size-h2: clamp(1.55rem, 2.5vw, 2.25rem);
+      --size-body: clamp(1rem, 1.25vw, 1.15rem);
+      --size-sm: clamp(0.85rem, 0.95vw, 0.92rem);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg-paper);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    /* Compact translucent top bar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      background: rgba(247, 248, 250, 0.78);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid rgba(218, 224, 235, 0.7);
+      z-index: 40;
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body[data-dark-slide="true"] .topbar {
+      background: rgba(15, 23, 42, 0.78);
+      border-bottom-color: rgba(51, 65, 85, 0.7);
+    }
+
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    body[data-dark-slide="true"] .brand-title {
+      color: var(--text-on-ink);
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .slide-select {
+      appearance: none;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--line-subtle);
+      border-radius: 0.4rem;
+      padding: 0.32rem 0.7rem;
+      font-family: inherit;
+      font-size: var(--size-sm);
+      max-width: 15rem;
+      cursor: pointer;
+    }
+
+    body[data-dark-slide="true"] .slide-select {
+      background: var(--bg-ink-elevated);
+      color: var(--text-on-ink);
+      border-color: var(--line-on-ink);
+    }
+
+    .nav-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line-subtle);
+      border-radius: 0.4rem;
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    body[data-dark-slide="true"] .nav-stepper {
+      background: var(--bg-ink-elevated);
+      border-color: var(--line-on-ink);
+    }
+
+    .step-btn {
+      border: none;
+      background: transparent;
+      color: inherit;
+      padding: 0.32rem 0.68rem;
+      font-family: inherit;
+      font-size: var(--size-sm);
+      cursor: pointer;
+      transition: transform 100ms ease-out, background-color 150ms ease-out;
+    }
+
+    body[data-dark-slide="true"] .step-btn {
+      color: var(--text-on-ink);
+    }
+
+    .step-btn:hover {
+      background: rgba(29, 78, 216, 0.08);
+    }
+
+    .step-btn:active {
+      transform: scale(0.95);
+    }
+
+    .page-counter {
+      font-size: var(--size-sm);
+      padding: 0 0.55rem;
+      color: var(--text-muted);
+      border-left: 1px solid var(--line-subtle);
+      border-right: 1px solid var(--line-subtle);
+      user-select: none;
+    }
+
+    body[data-dark-slide="true"] .page-counter {
+      color: var(--text-on-ink-muted);
+      border-color: var(--line-on-ink);
+    }
+
+    .notes-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-size: var(--size-sm);
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    body[data-dark-slide="true"] .notes-label {
+      color: var(--text-on-ink-muted);
+    }
+
+    .notes-label input {
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+    }
+
+    /* Progress hairline */
+    .progress-track {
+      position: fixed;
+      top: 3.25rem;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: transparent;
+      z-index: 41;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--accent-blue);
+      width: 5.55%;
+      transform-origin: left center;
+      transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Deck viewport & track */
+    .deck-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      padding-top: 3.25rem;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .deck-track {
+      display: flex;
+      height: 100%;
+      will-change: transform;
+    }
+
+    .slide {
+      flex: 0 0 100vw;
+      width: 100vw;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(1.5rem, 4vh, 3rem) clamp(1.5rem, 6vw, 5.5rem);
+      background: var(--bg-paper);
+      color: var(--text-primary);
+      overflow-y: auto;
+    }
+
+    .slide.ink-slide {
+      background: var(--bg-ink);
+      color: var(--text-on-ink);
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 74rem;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1.1rem, 2.4vh, 1.75rem);
+    }
+
+    /* Cover typography (exempt from 3-size body limit) */
+    .cover-title {
+      font-size: clamp(3rem, 6.2vw, 5.2rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: var(--text-on-ink);
+    }
+
+    .cover-subtitle {
+      font-size: clamp(1.35rem, 2.2vw, 2rem);
+      font-weight: 500;
+      color: var(--text-on-ink-muted);
+      letter-spacing: -0.015em;
+    }
+
+    .cover-question {
+      font-size: var(--size-body);
+      color: var(--accent-blue-light);
+      max-width: 46ch;
+      padding-top: 0.5rem;
+    }
+
+    .cover-meta {
+      font-size: var(--size-sm);
+      color: var(--text-on-ink-muted);
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line-on-ink);
+      max-width: 28rem;
+    }
+
+    /* Slide headers */
+    .slide-header {
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .ink-slide .slide-header {
+      border-bottom-color: var(--line-on-ink);
+    }
+
+    .slide-header h2 {
+      font-size: var(--size-h2);
+      font-weight: 750;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+
+    .slide-header p {
+      margin-top: 0.45rem;
+      font-size: var(--size-body);
+      color: var(--text-muted);
+      max-width: 64ch;
+      line-height: 1.5;
+    }
+
+    .ink-slide .slide-header p {
+      color: var(--text-on-ink-muted);
+    }
+
+    /* Layout primitives (no nested cards) */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    .four-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .panel.accent-top-blue {
+      border-top: 3px solid var(--accent-blue);
+    }
+
+    .panel.accent-top-teal {
+      border-top: 3px solid var(--accent-teal);
+    }
+
+    .panel.accent-top-amber {
+      border-top: 3px solid var(--accent-amber);
+    }
+
+    .panel.accent-top-red {
+      border-top: 3px solid var(--accent-red);
+    }
+
+    .tint-band {
+      background: var(--bg-tint);
+      padding: 1.1rem 1.4rem;
+      font-size: var(--size-body);
+      line-height: 1.55;
+    }
+
+    .ink-band {
+      background: var(--bg-ink);
+      color: var(--text-on-ink);
+      padding: 1.15rem 1.45rem;
+      font-size: var(--size-body);
+      line-height: 1.55;
+    }
+
+    .panel h3 {
+      font-size: var(--size-body);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .panel p, .panel li, .stack-row p {
+      font-size: var(--size-body);
+      line-height: 1.55;
+      color: var(--text-primary);
+      max-width: 62ch;
+    }
+
+    .panel ul {
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .stat-figure {
+      font-size: var(--size-h2);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .text-blue { color: var(--accent-blue); }
+    .text-teal { color: var(--accent-teal); }
+    .text-amber { color: var(--accent-amber); }
+    .text-red { color: var(--accent-red); }
+    .text-muted-color { color: var(--text-muted); }
+
+    .meta-note {
+      font-size: var(--size-sm);
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .ink-slide .meta-note {
+      color: var(--text-on-ink-muted);
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .ink-slide .data-table {
+      background: var(--bg-ink-elevated);
+      border-color: var(--line-on-ink);
+    }
+
+    .data-table th,
+    .data-table td {
+      text-align: left;
+      padding: 0.78rem 1rem;
+      border-bottom: 1px solid var(--line-subtle);
+      font-size: var(--size-sm);
+      line-height: 1.48;
+      vertical-align: middle;
+    }
+
+    .ink-slide .data-table th,
+    .ink-slide .data-table td {
+      border-bottom-color: var(--line-on-ink);
+      color: var(--text-on-ink);
+    }
+
+    .data-table th {
+      background: var(--bg-ink);
+      color: var(--text-on-ink);
+      font-weight: 650;
+    }
+
+    .ink-slide .data-table th {
+      background: var(--accent-blue);
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: var(--bg-tint);
+    }
+
+    .ink-slide .data-table tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .stack-row {
+      display: grid;
+      grid-template-columns: 15rem 1fr;
+      gap: 1.25rem;
+      padding: 0.95rem 0;
+      border-bottom: 1px solid var(--line-subtle);
+      align-items: baseline;
+    }
+
+    .stack-row strong {
+      font-size: var(--size-body);
+      color: var(--accent-blue);
+    }
+
+    /* Interactive vote control on Slide 2 (segmented radio style, not button wall) */
+    .vote-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--bg-tint);
+      padding: 0.95rem 1.25rem;
+    }
+
+    .segmented-choices {
+      display: inline-flex;
+      border: 1px solid var(--line-subtle);
+      border-radius: 0.45rem;
+      background: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    .segmented-choices label {
+      padding: 0.48rem 0.95rem;
+      font-size: var(--size-sm);
+      cursor: pointer;
+      border-right: 1px solid var(--line-subtle);
+      user-select: none;
+      transition: background-color 150ms ease-out, color 150ms ease-out;
+    }
+
+    .segmented-choices label:last-child {
+      border-right: none;
+    }
+
+    .segmented-choices input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .segmented-choices label:has(input:checked) {
+      background: var(--accent-blue);
+      color: var(--text-on-ink);
+      font-weight: 600;
+    }
+
+    .primary-action {
+      border: none;
+      background: var(--accent-blue);
+      color: var(--text-on-ink);
+      padding: 0.52rem 1.05rem;
+      border-radius: 0.4rem;
+      font-family: inherit;
+      font-size: var(--size-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 100ms ease-out, background-color 150ms ease-out;
+    }
+
+    .primary-action:active {
+      transform: scale(0.97);
+    }
+
+    /* Translucent speaker notes drawer */
+    .notes-drawer {
+      position: fixed;
+      left: 1.5rem;
+      right: 1.5rem;
+      bottom: 1.25rem;
+      max-width: 62rem;
+      margin: 0 auto;
+      padding: 1.05rem 1.35rem;
+      background: rgba(15, 23, 42, 0.88);
+      color: var(--text-on-ink);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 0.65rem;
+      z-index: 50;
+      transform: translateY(130%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .notes-drawer.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .notes-drawer p {
+      font-size: var(--size-sm);
+      line-height: 1.6;
+      color: var(--text-on-ink);
+    }
+
+    @media (max-width: 820px) {
+      html, body {
+        overflow: auto;
+      }
+      .two-col, .three-col, .four-grid {
+        grid-template-columns: 1fr;
+      }
+      .stack-row {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+      }
+      .slide {
+        justify-content: flex-start;
+        padding-top: 1.5rem;
+        padding-bottom: 4rem;
+      }
+      .slide-select {
+        max-width: 8.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .progress-bar, .notes-drawer, .step-btn, .primary-action {
+        transition: opacity 160ms ease;
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .topbar {
+        background: var(--bg-paper);
+        backdrop-filter: none;
+      }
+      .notes-drawer {
+        background: var(--bg-ink);
+        backdrop-filter: none;
+      }
+    }
+
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0;
+      }
+      html, body {
+        overflow: visible;
+        height: auto;
+      }
+      .topbar, .progress-track, .notes-drawer {
+        display: none !important;
+      }
+      .deck-viewport {
+        height: auto;
+        padding-top: 0;
+        overflow: visible;
+      }
+      .deck-track {
+        display: block;
+        transform: none !important;
+      }
+      .slide {
+        width: 100vw;
+        height: 100vh;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+      }
+    }
+  </style>
+</head>
+<body data-dark-slide="true">
+
+  <header class="topbar">
+    <div class="brand-title">答案之后</div>
+    <div class="controls-bar">
+      <select id="slidePicker" class="slide-select" aria-label="跳转页面"></select>
+      <div class="nav-stepper">
+        <button type="button" class="step-btn" id="prevBtn" aria-label="上一页">上一页</button>
+        <span class="page-counter" id="pageCounter">1 / 18</span>
+        <button type="button" class="step-btn" id="nextBtn" aria-label="下一页">下一页</button>
+      </div>
+      <label class="notes-label">
+        <input type="checkbox" id="notesToggle">
+        <span>讲稿 (N)</span>
+      </label>
+      <button type="button" class="step-btn" id="fsBtn" title="切换全屏 (F)">全屏</button>
+    </div>
+  </header>
+
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+  <main class="deck-viewport" id="viewport">
+    <div class="deck-track" id="track">
+
+      <!-- Slide 1 -->
+      <section class="slide ink-slide" data-title="1. 答案之后（封面）" data-dark="true" data-notes="开场提示（约 1 分钟）：今天我们不聊怎么写更花哨的提示词，聊的是提示词跑完、一份漂亮的报告摆在桌面上之后的那五分钟。现在答案几秒钟就能生成，但最后在预算单和方案上签字担责的依然是我们自己。我们先从一个现场小决定开始。">
+        <div class="slide-inner">
+          <h1 class="cover-title">答案之后</h1>
+          <p class="cover-subtitle">AI 时代，我们怎样保住判断力</p>
+          <p class="cover-question">答案几秒钟就有了。你怎么知道自己想明白了？</p>
+          <p class="cover-meta">王晖 · 读书与方法论分享（按键盘左右方向键翻页，按 N 查看讲稿）</p>
+        </div>
+      </section>
+
+      <!-- Slide 2 -->
+      <section class="slide" data-title="2. 先做一个决定：换不换报名入口？" data-notes="互动环节（约 2 分钟）：请现场听众真举一次手。选直接换网页的举手？选留 App 的举手？有没有人觉得还缺一个数字没看到不敢签字？停顿五秒钟，听听现场有人喊留存或转化，然后点揭晓翻到下一页。">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <h2>先做一个决定：下一场活动，换不换报名入口？</h2>
+            <p>假设你下周还要办十场线下活动，散会前财务请你定下来，还要不要让到场来宾装 App（构造演示案例）</p>
+          </div>
+          <div class="two-col">
+            <div class="panel">
+              <h3 class="text-muted-color">原方案：扫码下载 App 报名</h3>
+              <div class="stat-figure">400 人报名</div>
+              <p>现场到场 1,000 人 · 现场报名率 40.0%</p>
+            </div>
+            <div class="panel accent-top-blue">
+              <h3 class="text-blue">新方案：扫码打开网页填手机号</h3>
+              <div class="stat-figure text-blue">700 人报名</div>
+              <p>现场到场 1,000 人 · 现场报名率 70.0%（多了 300 个名字）</p>
+            </div>
+          </div>
+          <div class="vote-bar">
+            <div class="segmented-choices" role="radiogroup" aria-label="你的决定">
+              <label><input type="radio" name="entryVote" value="switch">换成网页入口</label>
+              <label><input type="radio" name="entryVote" value="keep">保留下载 App</label>
+              <label><input type="radio" name="entryVote" value="wait" checked>还少看一个数字</label>
+            </div>
+            <button type="button" class="primary-action" id="revealDay7Btn">翻看七天后的数据</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3 -->
+      <section class="slide" data-title="3. 七天之后的数据回来了" data-notes="点题（约 2 分钟）：多报了三百个名字，七天后多回来的只有两个人。降低报名麻烦本身当然有价值；可如果当初改版的理由是为了留住更多持续互动的人，这多出来的两个人还够不够签追加预算？把这张表先留在心里，我们第 15 页还会回来抓这张表里更容易踩进去的第二个坑。">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <h2>七天之后的数据回来了</h2>
+            <p>同样这一千名到场来宾，七天内有多少人自己回到线上打开了活动内容？</p>
+          </div>
+          <div class="two-col">
+            <div class="panel">
+              <h3 class="text-muted-color">App 入口组（1,000 人到场，400 人报名）</h3>
+              <div class="stat-figure">90 人主动复访</div>
+              <p>占全体到场者 9.0%</p>
+            </div>
+            <div class="panel accent-top-blue">
+              <h3 class="text-blue">网页入口组（1,000 人到场，700 人报名）</h3>
+              <div class="stat-figure text-blue">92 人主动复访</div>
+              <p>占全体到场者 9.2%（每千人多 2 人）</p>
+            </div>
+          </div>
+          <div class="ink-band">
+            请 AI 写一份复盘证明“改版很成功”，它能从获客提升写得很有说服力；再请它证明“改版很失败”，它也能从新客意愿浅写得头头是道。麻烦在于：七天以前，你究竟答应了哪个目标？当任何结果都能配上一套好理由，我们还能凭什么认出自己错了？
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4 -->
+      <section class="slide" data-title="4. 经典案例一：合上电脑以后" data-notes="讲解要点（约 2.5 分钟）：通用聊天框组的学生在练习时直接要完整题解，当堂分数高了 13.7 个百分点，课末合上电脑独立测验却比没用过 AI 的对照组低了 5.4 个百分点。但下面哈佛物理课用了控制提示节奏的定制导师，效果就反过来了。关键不在用不用 AI，而在工具替你省掉的是哪一步。">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <h2>经典案例一：当堂练习领先的那组学生，合上电脑后考得怎样？</h2>
+            <p>土耳其高中近千名学生数学课随机试验（四次 90 分钟课）：课内使用 AI 练习，当堂课末合上电脑独立测验</p>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>练习阶段的条件</th>
+                <th>课内练习得分差异</th>
+                <th>合上电脑后的独立测验差异</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>常规学习材料（对照组）</td>
+                <td>基准</td>
+                <td>基准</td>
+              </tr>
+              <tr>
+                <td>通用对话界面（GPT Base）</td>
+                <td>+13.7 个百分点（相对 +48%）</td>
+                <td class="text-red">-5.4 个百分点（相对 -17%）</td>
+              </tr>
+              <tr>
+                <td>教师参与配置的辅导版（GPT Tutor）</td>
+                <td>+36.1 个百分点（相对 +127%）</td>
+                <td>-0.4 个百分点（差异未达统计显著）</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="tint-band">
+            不同条件下的对读：哈佛大学本科物理课交叉试验（194 人，两次课）中，引导分步推导而不直接给终局答案的定制 AI 导师，让学生在更短时间内取得了更高的课后测验成绩。分水岭在于工具替人省掉的是杂活，还是形成判断所必需的推演。
+          </div>
+          <p class="meta-note">来源：Bastani et al. (2025, PNAS)；Kestin et al. (2025, Scientific Reports)</p>
+        </div>
+      </section>
+
+      <!-- Slide 5 -->
+      <section class="slide" data-title="5. 把四件事拆开问" data-notes="讲解要点（约 2 分钟）：别把所有担忧都笼统叫成脑子退化。这里有四件完全不同的事：少练和代偿关乎技能分工，当下说服和长期改判才关乎信念更新。">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <h2>别把所有问题混成一谈：先把四件事拆开问</h2>
+            <p>它们不是轻、中、重三期递进。一个新人可以少练、靠工具补足产出，同时看到反证依然很乐意改口</p>
+          </div>
+          <div class="four-grid">
+            <div class="panel">
+              <h3>1. 他有机会亲自练过吗？（少练）</h3>
+              <p>看练习记录里的自主尝试，再给一道同难度的陌生无辅助题。</p>
+              <p class="meta-note">少练描述学习经历；单次低分也可能来自疲劳或题型生疏。</p>
+            </div>
+            <div class="panel">
+              <h3>2. 交出的好结果由谁完成？（代偿）</h3>
+              <p>比较同类任务在有辅助与无辅助时的表现，并与本人过去对比。</p>
+              <p class="meta-note">代偿描述人机分工；产出增益有价值，独立能力变化需另测。</p>
+            </div>
+            <div class="panel">
+              <h3>3. 他在当下接受了谁的说法？（即时影响）</h3>
+              <p>比较收到附和、质疑或中性材料后当场的判断与信心变化。</p>
+              <p class="meta-note">单次对话足以改变当下态度或追问意愿，持续性需另问。</p>
+            </div>
+            <div class="panel accent-top-blue">
+              <h3 class="text-blue">4. 以后还分得清有力反证和噪音吗？（抵抗假说）</h3>
+              <p>隔段时间、撤去工具、换陌生题、确认读懂后，比较强弱证据下的改判幅度。</p>
+              <p class="meta-note">这是核心追问；目前短期实验还不足以判定这一慢性状态已成立。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6 -->
+      <section class="slide" data-title="6. 最强反驳：谁还需要计算尺？" data-notes="讲解要点（约 2.5 分钟）：先把反方意见说到最强：1976 年最后一把计算尺进了博物馆，没人怀念手算开平方。为什么不能把所有分析都当计算尺？看右边同一份访谈录音在五年老手和入职两周新人手里的不同用法。">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <h2>最强反驳：谁还会为不会拉计算尺而焦虑？</h2>
+            <p>撤掉工具后表现下降，本身不足以证明分工有害。判断一项工作能否放心委托，看四把尺子</p>
+          </div>
+          <div class="two-col">
+            <div class="panel">
+              <h3>衡量能否高度委托的四把标尺</h3>
+              <ul>
+                <li><strong>出错后果能否撤回</strong>：改一行通知，还是不可逆的资金与临床处置？</li>
+                <li><strong>事后核验真伪有多难</strong>：看出一份尽调漏了哪个前提，所需功底与亲自推导相近。</li>
+                <li><strong>换了环境是否需要迁移</strong>：背后的模型是不是应对陌生变局的底盘？</li>
+                <li><strong>是不是新人的带教台阶</strong>：对熟手是重复劳作，对新手可能是长出直觉的必经练习。</li>
+              </ul>
+            </div>
+            <div class="panel accent-top-teal">
+              <h3 class="text-teal">同一份用户访谈录音的两种用法</h3>
+              <p><strong>五年熟手</strong>：做过上百场访谈，清楚客户在哪容易客套。把三十段常规录音交给 AI 转写归类，省下时间去约见最难啃的流失客户。</p>
+              <p><strong>两周新人</strong>：只读光滑摘要，听不出客户谈续费时那两秒沉默与前后矛盾。AI 全量转写备查，新人先盲听三段原音写下疑点，再与导师及 AI 稿核对。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7 -->
+      <section class="slide" data-title="7. 经典案例二：下一位专家在哪里" data-notes="讲解要点（约 2 分钟）：马修·比恩在美国 13 家教学医院蹲点发现，达芬奇手术机器人让主刀独自在控制台完成操作，住院医站在台边成了观众。企业提效不能抽掉新人的梯子，看右列怎么给新人留练手台阶。">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <h2>经典案例二：站在手术台旁，却摸不到控制台的住院医</h2>
+            <p>美国 13 家教学医院机器人手术培训调查：当初级杂活被机器包办，十年后能审出 AI 错误的专家从哪来？</p>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>企业常想直接交给 AI 的初级工作</th>
+                <th>新人原本在其中练出的判断底子</th>
+                <th>今天如何给新人留出练手台阶</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>整理病历摘要与既往史</td>
+                <td>在零散主诉中识别病程线索，警觉罕见异常</td>
+                <td>AI 生成初稿备查；住院医先独立问诊手写首份判断，再逐项核对遗漏</td>
+              </tr>
+              <tr>
+                <td>阅读原始论文、核对数据表</td>
+                <td>判断样本代表性、统计口径与适用边界</td>
+                <td>AI 做广度初筛；支撑核心决策的三篇关键论文由新人亲查原表分母</td>
+              </tr>
+              <tr>
+                <td>编写基础代码、排查常规故障</td>
+                <td>理解底层状态流转，建立复杂排错直觉</td>
+                <td>日常允许补全；定期在隔离环境用真实历史故障做无辅助排错演练</td>
+              </tr>
+              <tr>
+                <td>搜集行业数据、写初版行研</td>
+                <td>摸清分母水分、核心假设脆弱点与竞争格局</td>
+                <td>AI 抓取公开底表；新人亲手追溯两个关键指标原始定义并找一例反例</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="meta-note">来源：Matthew Beane (2019, Administrative Science Quarterly)</p>
+        </div>
+      </section>
+
+      <!-- Slide 8 -->
+      <section class="slide" data-title="8. 丰裕的代价与比喻边界" data-notes="讲解要点（约 2.5 分钟）：借皮马人 6.9% 对 38% 说明过程失配，同时坦白告诉听众这个比喻在哪一步会失灵：收到的是赞同，迟钝的却是反证，把右边三条桥拆开看。">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <h2>丰裕的代价：“认知胰岛素抵抗”能解释什么，又在哪一步失效？</h2>
+            <p>技术省掉了获取资源的过程，有时也顺手切掉了原本附着在过程里的校准机制</p>
+          </div>
+          <div class="two-col">
+            <div class="panel">
+              <h3>美墨边境皮马人的横断面调查</h3>
+              <div class="stat-figure text-blue">6.9% 对 38%</div>
+              <p>遗传背景相近的两支皮马人群：墨西哥深山维持传统农耕与高纤维饮食的一支，标化 2 型糖尿病患病率为 6.9%；水源被截流后转向西化饮食与代步生活的亚利桑那一支为 38%。</p>
+              <p class="meta-note">医学界后来也修正了单一的“节俭基因”叙事：65 个易感位点整体未见普遍正选择信号。</p>
+            </div>
+            <div class="panel accent-top-amber">
+              <h3 class="text-amber">比喻失效的一步：收到赞同，迟钝的却是反证</h3>
+              <p>两种信号方向相反，中间至少隔着三种不同机制：</p>
+              <ul>
+                <li><strong>搜寻减少</strong>：解释太圆满缓解了不安，提前停下找反例的动作；</li>
+                <li><strong>来源贬损</strong>：听惯顺耳论证后，把逆耳反馈归为对方偏见或口径不对；</li>
+                <li><strong>更新迟钝</strong>：关掉工具换陌生题，确认读懂强反证后改判仍显著偏小。</li>
+              </ul>
+            </div>
+          </div>
+          <p class="meta-note">来源：Schulz et al. (2006, Diabetes Care)；Ayub et al. (2014, AJHG)</p>
+        </div>
+      </section>
+
+      <!-- Slide 9 -->
+      <section class="slide" data-title="9. 经典案例三：偏航十七海里的邮轮" data-notes="讲解要点（约 2.5 分钟）：皇家陛下号 GPS 天线松脱后转入航位推算，主屏幕上绿线照样平滑笔直。注意搁浅前渔船呼叫的细节：调查员甚至无法确认二副当时有没有在听那个频道。由此区分信号未送达、看见没认出、看懂仍不改。">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <h2>经典案例三：一艘邮轮怎样在三十四小时里错过了自己的位置</h2>
+            <p>1995 年“皇家陛下号”搁浅调查：当主屏幕画着平滑绿线，纠错信号在哪一步走丢了？</p>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>时间节点</th>
+                <th>仪器状态与主屏幕显示</th>
+                <th>外部线索与调查可确认的行为</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>离港 52 分钟</td>
+                <td>船上外部 GPS 天线松脱转入航位推算（DR），主海图未识别状态位继续画线</td>
+                <td>接收机短促内置声响，小屏显 DR 字符；值班员未察觉</td>
+              </tr>
+              <tr>
+                <td>随后 30 余小时</td>
+                <td>风流将船持续推向西偏南，主屏船位仍紧贴计划航线</td>
+                <td>船上有独立罗兰-C 定位仪，各班均以主屏为准未做交叉核对</td>
+              </tr>
+              <tr>
+                <td>搁浅前 2 至 5 小时</td>
+                <td>主海图显示接近波士顿安全航道</td>
+                <td>实遇浅滩 AR 浮标，值班员结合主屏误认为计划中的 BA 浮标</td>
+              </tr>
+              <tr>
+                <td>搁浅前约 100 分钟</td>
+                <td>真实船位已偏离计划航线约 17 海里</td>
+                <td>两艘渔船先以葡语交谈后改英语播报坐标；无法确认二副当时是否听到该频道</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="tint-band">
+            分析“人为什么没改主意”先分三步：是信号根本没送达耳朵，还是看见了却没认出是反例，还是完全读懂了仍不肯修正判断？
+          </div>
+          <p class="meta-note">来源：美国国家运输安全委员会海事事故报告 NTSB/MAR-97/01 (1997)</p>
+        </div>
+      </section>
+
+      <!-- Slide 10 -->
+      <section class="slide" data-title="10. 流畅解释与追问意愿实验" data-notes="讲解要点（约 2 分钟）：三个数字是各条件群体统计量。不管 AI 答对还是答错，一段通顺的解释都会减少人们继续追问的比例。看顺眼一段话，不等于能画出里面的因果齿轮。">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <h2>为什么看懂了一段顺畅的解释，人就会停下追问？</h2>
+            <p>308 人预注册实验（八道二选一事实题）：对比“仅给错误答案”与“错误答案加一段流畅解释”（均无外部来源链接）</p>
+          </div>
+          <div class="three-col">
+            <div class="panel accent-top-red">
+              <h3 class="text-muted-color">写下想继续追问的比例</h3>
+              <div class="stat-figure text-red">65.3% → 27.6%</div>
+              <p>附上通顺解释后，群体写下追问问题的比例大幅回落。</p>
+            </div>
+            <div class="panel accent-top-amber">
+              <h3 class="text-muted-color">对自己回答的平均信心</h3>
+              <div class="stat-figure text-amber">4.92 → 5.47</div>
+              <p>满分 7 分，错误条件下的平均主观把握度反而上升。</p>
+            </div>
+            <div class="panel">
+              <h3 class="text-muted-color">参与者最终答对比例</h3>
+              <div class="stat-figure">21.8% → 17.2%</div>
+              <p>当模型答对且无来源时，附解释使答对率从 67.2% 升至 78.2%，但同样减少追问。</p>
+            </div>
+          </div>
+          <div class="tint-band">
+            流畅的解释不负责替你分辨真伪，它做的是降低继续核查的意愿。检验真懂的一步：换掉一个关键条件，合上屏幕看能否自己说出结论为何随之改变。
+          </div>
+          <p class="meta-note">来源：Sunnie S. Y. Kim et al. (2025, ACM CHI, 表 1 群体统计量)</p>
+        </div>
+      </section>
+
+      <!-- Slide 11 -->
+      <section class="slide" data-title="11. 经典案例四：两项《科学》实验相遇" data-notes="讲解要点（约 3 分钟）：一边是 2405 人冲突倾诉实验，迎合让人更觉得自己有理、更不愿修复关系，却更讨人喜欢；另一边是 2190 人阴谋论证据对话，摆事实讲逻辑让执念减弱约 20% 且维持两个月。问大家：上一次打开对话框，你请它干了哪一边的活？">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <h2>经典案例四：当两项《科学》实验在同一页正面相遇</h2>
+            <p>同一门技术，既能充当永远站在你这边的辩护律师，也能帮人松动固执的成见</p>
+          </div>
+          <div class="two-col">
+            <div class="panel accent-top-amber">
+              <h3 class="text-amber">人际冲突中的迎合式回应（Cheng 等，2026）</h3>
+              <p>三项预注册实验，共 2,405 人：与能指出用户不当之处的回应相比，迎合式 AI 让受试者更确信自己在冲突中占理，降低了承担责任与修复关系的意愿。</p>
+              <p>与此同时，受试者对顺着自己说话的 AI 给出了更高的信任评分与继续使用偏好。</p>
+            </div>
+            <div class="panel accent-top-teal">
+              <h3 class="text-teal">针对阴谋论的证据对话（Costello 等，2024）</h3>
+              <p>随机对照实验，2,190 名阴谋论相信者：与 GPT-4 Turbo 针对个人具体论据展开三轮礼貌但严格基于事实证据的对话。</p>
+              <p>对话后目标信念强度平均相对降低约 20%，两个月后随访仍保留显著变化。</p>
+            </div>
+          </div>
+          <div class="ink-band">
+            两项研究题材与测量不同，不能宣称拨一个开关就能逆转同一批人；但值得自问：上一次打开对话框，你请它找反例查漏洞，还是请它替“我没错”找理由？
+          </div>
+          <p class="meta-note">来源：Cheng et al. (2026, Science)；Costello, Pennycook &amp; Rand (2024, Science)；另参 OpenAI 2025 年 4 月 GPT-4o 迎合更新回撤复盘</p>
+        </div>
+      </section>
+
+      <!-- Slide 12 -->
+      <section class="slide" data-title="12. 十四个文件夹与未答完的问题" data-notes="讲解要点（约 2 分钟）：启动成本归零后，开新坑变得太容易，把一件事推过枯燥深水区反而更难。未完成的问题未必记得更牢，但它保留了明天还想回去翻一手资料的冲动。">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <h2>今年开了十四个文件夹，真正交出去的还剩几个？</h2>
+            <p>当写大纲和搭原型的启动成本降到零，承受外部真实反馈的那一步反而成了瓶颈</p>
+          </div>
+          <div class="two-col">
+            <div class="panel">
+              <h3>零门槛启动 vs 漫长的证据打磨</h3>
+              <p>十分钟生成一份方案和演示原型，立刻就能兑现“已经迈出第一步”的愉悦；一旦遇到枯燥细节或客户冷脸，再开一个新文件夹的诱惑就在手边。</p>
+              <p>对照达尔文 1837 年画下演化树草图后的二十余年：持续通信争鸣、盐水泡种子、花八年整理藤壶分类，才把猜想锻造成经得起反驳的证据链。</p>
+            </div>
+            <div class="panel accent-top-blue">
+              <h3 class="text-blue">十秒钟结案的问题，明天还会回去查吗？</h3>
+              <p>2025 年近百年实验元分析显示：未完成任务并无普遍记忆优势（回忆比率约 0.99），真正稳健的是人更愿意回去继续处理尚未答完的问题（恢复比例约 67%）。</p>
+              <p>在逾万人的搜索对比实验中，直接读大模型现成综合答案的人比自行点开网页整合材料的人自报学得更浅，写出的建议也更空泛。</p>
+            </div>
+          </div>
+          <p class="meta-note">来源：剑桥达尔文通信项目；Ghibellini &amp; Meier (2025 元分析)；Melumad &amp; Yun (2025, PNAS Nexus, 10,462 人)</p>
+        </div>
+      </section>
+
+      <!-- Slide 13 -->
+      <section class="slide" data-title="13. 经典案例五：换掉汽车还是自行车？" data-notes="讲解要点（约 2 分钟）：进入第三部解法篇。欧洲七城电助力车调查点透了工具的本质：拿电助力车换掉普通单车，出行活动量少 200；拿它换掉开车坐车，每周多 550 到 800。用 AI 也一样，换掉抄表排版，留住定分母和做预测。">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <h2>经典案例五：你用工具换掉的是汽车，还是自行车？</h2>
+            <p>欧洲七座城市逾万名居民电助力车调查：省力工具让你动得更多还是更少，先看它替代了什么</p>
+          </div>
+          <div class="two-col">
+            <div class="panel">
+              <h3 class="text-muted-color">原本骑普通自行车 → 改骑电助力车</h3>
+              <div class="stat-figure text-amber">-200 MET·分钟/周</div>
+              <p>每周出行相关活动量小幅减少（因单程骑行距离从 4.8 公里延长到 9.4 公里，总身体活动量仍与传统骑行者相近）。</p>
+            </div>
+            <div class="panel accent-top-teal">
+              <h3 class="text-teal">原本开私家车或乘公交 → 改骑电助力车</h3>
+              <div class="stat-figure text-teal">+550 至 +800 MET·分钟/周</div>
+              <p>削平了爬坡与远途门槛，把原本坐在车里的里程变成了踩踏板的有氧活动。</p>
+            </div>
+          </div>
+          <div class="tint-band">
+            放回办公桌前：用 AI 换掉八小时搜集资料、对齐表格和排版（换掉坐车堵车），腾出精力去核对异常分母、回访真实客户；不要用它换掉“定分母、查独立出处、留事前预测”那最后两小时的腿部发力。
+          </div>
+          <p class="meta-note">来源：Castro et al. (2019, 欧盟 PASTA 项目七城调查，两组总活动量约 4,463 对 4,085 MET·分钟/周)</p>
+        </div>
+      </section>
+
+      <!-- Slide 14 -->
+      <section class="slide" data-title="14. 把判断留在现场：事前与事中三步" data-notes="讲解要点（约 3 分钟）：按一次任务的时间顺序做三件事：事前十秒留预测；事中像瓦尔德找二战返航轰炸机弹孔分母那样盯住缺失样本、降低核验成本；多轮追问时清点底层究竟有几份独立信源。">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <h2>把判断留在现场：一次任务的事前与事中三步法</h2>
+            <p>尽可能降低获取信息与核验事实的成本，同时保住会改变结论的关键判断</p>
+          </div>
+          <div class="stack-list">
+            <div class="stack-row">
+              <strong>1. 看建议前：十秒留底牌</strong>
+              <p>先定分母口径，私下记一行预测区间（如 20% 至不足 40%）与把握度，陌生话题可直接跳过。2,931 个学习中心、2.84 万名学生上线“先作答后辅导”准实验中，月练习量增加 56%，首答正确率在 74% 基线上提高约 3 个百分点。</p>
+            </div>
+            <div class="stack-row">
+              <strong>2. 看报告时：守住缺失分母</strong>
+              <p>二战返航轰炸机弹孔表里只有“飞回来的飞机”，引擎中弹的没进分母。让 AI 干完摘录与测算，要求界面直接亮出原文核对页码、并列分母对比与最不确定的一条假设——降低核实成本才能减少盲从。</p>
+            </div>
+            <div class="stack-row">
+              <strong>3. 多轮追问时：清点独立出处</strong>
+              <p>连续三轮为同一判断找支持理由时，同一份内部访谈被多处换词转述只算一次；若至今没有真实付款记录，直接标明还缺哪条一手信息。</p>
+            </div>
+          </div>
+          <p class="meta-note">来源：Donggwan Kim et al. (2026 修订 SSRN)；Vasconcelos et al. (2023, 731 人迷宫核验成本实验)</p>
+        </div>
+      </section>
+
+      <!-- Slide 15 -->
+      <section class="slide" data-title="15. 事后对账：哪一格写着他们的名字？" data-notes="全书高潮页（约 3.5 分钟）：回到开场 400/700 与 90/92 那张表。左边算清两个分母；右边当众展示并撤回本书旧稿里写过的‘老铁杆那 90 个人一个都没少’——表格没有名单，可能是少了 App 丢了 15 个老客、新客补了 17 个。承认数据只能说到哪一步，比编圆故事更重要。">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <h2>事后对账：再看开场那张表，哪一格写着他们的名字？</h2>
+            <p>回到 400 对 700 报名、90 对 92 主动复访的表格，当面订正本书旧稿里的一个推断错误</p>
+          </div>
+          <div class="two-col">
+            <div class="panel">
+              <h3>第一层：分清两道除法回答的不同问题</h3>
+              <p>按报名者作分母是 22.5%（90÷400）对约 13.1%（92÷700）；按全体到场一千人作分母是 9.0% 对 9.2%（多 2 人）。</p>
+              <p>网页入口把报名池从 400 扩到 700，人群构成已变，不能单凭 13.1% 判定网页伤了留存。若预先约定“每千人至少多 20 人复访才扩量”，眼下的 +2 人不够签字：暂不扩量，先查跨端统计规则。</p>
+            </div>
+            <div class="panel accent-top-red">
+              <h3 class="text-red">第二层：我在旧稿里自己编圆的半句话</h3>
+              <p>旧稿原句：“其实老铁杆那 90 个人一个都没少，只是分母里掺进了 300 个低意愿路人。”</p>
+              <p><strong>为什么必须撤回？</strong> 表里只有两组汇总数，没有名单。哪怕随机分组，92 人也可能是“少装 App 流失了 15 个原本会回来的高意愿客 + 300 新客里回来了 17 个”。不用等 AI 忽悠，人为了把故事讲顺就会脑补数据没说过的事。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 16 -->
+      <section class="slide" data-title="16. 今晚只想早点睡：允许疲惫代办" data-notes="讲解要点（约 2 分钟）：替疲惫的使用者说话。深夜十一点半让 AI 梳理完材料松口气睡个好觉很有价值；关键看第二天早上九点有没有去找真实客户验证。工具应留好‘今晚累了先替我办’的手动档位。">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <h2>今晚只想早点睡：允许疲惫的人先代办、先休息</h2>
+            <p>人不是恒温运转的服务器，好工具应当随熟悉度、任务目标与精力状态切换档位</p>
+          </div>
+          <div class="two-col">
+            <div class="panel">
+              <h3>深夜十一点半那一口松下来的气</h3>
+              <p>就像工业革命时期曼彻斯特纺织工人靠一杯热甜茶撑过短暂工休，连续忙了十小时的人深夜请 AI 梳理一份框架、松口气睡个好觉，本身就有真实的健康价值。</p>
+              <p>分水岭不在十一点半合上电脑那一刻，而在第二天早上九点：昨晚的梳理是推着你今天去拿客户的一手新信息，还是替你把验证又推迟了两周？</p>
+            </div>
+            <div class="panel accent-top-blue">
+              <h3 class="text-blue">随处境呼吸的支架与控制权</h3>
+              <ul>
+                <li><strong>初触陌生领域</strong>：提供背景全貌与完整示范；</li>
+                <li><strong>已掌握套路</strong>：折叠提示，关键一步自己先试；</li>
+                <li><strong>熟练独立工作</strong>：退后担任复核，只提边缘反例；</li>
+                <li><strong>疲劳或赶死线</strong>：接手重复整理与例行邮件，仅标出不可逆风险点，让人早点完工休息。</li>
+              </ul>
+            </div>
+          </div>
+          <p class="meta-note">来源：Mintz (1985)《甜与权力》；van de Pol et al. (2010)；假释法官审理次序与排期争论见 Danziger et al. &amp; Weinshall-Margel et al. (2011, PNAS)</p>
+        </div>
+      </section>
+
+      <!-- Slide 17 -->
+      <section class="slide" data-title="17. 我们究竟在奖励什么" data-notes="讲解要点（约 2.5 分钟）：左边三项研究提醒我们，真长本事的过程体感吃力，生硬卡脖子用户会跑。右边看 1997 深蓝之后国际象棋界的三段式规矩：赛前找盲点、赛中独立下、赛后退回第 23 步关掉引擎自己找漏算的反击。">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <h2>我们究竟在奖励什么：物理课的错觉与棋手的三段式规矩</h2>
+            <p>如果组织的计分牌只看静态文档有多光滑，老实核对分母的人反倒吃亏</p>
+          </div>
+          <div class="two-col">
+            <div class="panel">
+              <h3>偏好、使用率与恰当采纳的距离</h3>
+              <ul>
+                <li><strong>哈佛物理课（149 人）</strong>：分组啃题的主动组客观测验均分更高，自报“主观学习感”却低于听顺畅讲座组。</li>
+                <li><strong>强制思考实验（199 人）</strong>：防盲从最有效的设计，主观喜爱度评分最低。</li>
+                <li><strong>两年校园 AI 导师（18 所中学）</strong>：96% 试过一次，但错题场次实际发消息比例中位数仅 17%（学业增益与常规练习相近）。</li>
+              </ul>
+            </div>
+            <div class="panel accent-top-teal">
+              <h3 class="text-teal">“深蓝”之后，职业棋手怎样用引擎？</h3>
+              <ul>
+                <li><strong>赛前准备</strong>：用引擎穷举变例，专找自己棋风的盲点；</li>
+                <li><strong>赛中落子</strong>：切断外挂，独自为每一步棋承担胜负后果；</li>
+                <li><strong>赛后复盘</strong>：退回失误的第 23 步，先不看引擎推荐，自己动手找出漏算的反击。</li>
+              </ul>
+              <p class="meta-note">评审三本账：当下交付质量 × 无辅助独立能力 × 双向校准（分列保住正确与采纳纠正的分子分母）。</p>
+            </div>
+          </div>
+          <p class="meta-note">来源：Deslauriers et al. (2019, PNAS)；Buçinca et al. (2021)；Oreopoulos &amp; Low (2026, NBER)；Bo et al. (2025)</p>
+        </div>
+      </section>
+
+      <!-- Slide 18 -->
+      <section class="slide ink-slide" data-title="18. 尾声与五时点日常判断记录卡" data-dark="true" data-notes="收尾提示（约 2 分钟）：讲修书时翻开 1958 年版《达尔文自传》第 123 页、删掉旧稿里自己添上去的‘三十分钟’。把这张五时点记录卡留给听众拍照带走。留白结束，进入交流。">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <h2>尾声：省下来的那一小时，你把它花在了哪里？</h2>
+            <p>修书时翻回 1958 年版《达尔文自传》第 123 页，原书只写“立刻记下”，我删掉了旧稿里自己添上的“三十分钟”</p>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>日常判断记录卡（五个时点）</th>
+                <th>以开场报名入口测试为例的填法示范（可拍照带走）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. 看建议前</td>
+                <td>定是否因复访改善给网页入口加预算。以全体到场 1,000 人为分母；预测网页组七日主动复访至少多 20 人（给 65% 把握）</td>
+              </tr>
+              <tr>
+                <td>2. 请 AI 核查</td>
+                <td>核对 App 与网页识别跨端回访是否同规则，标出差异；暂不请它解释谁更忠诚。记录不可比则先修统计</td>
+              </tr>
+              <tr>
+                <td>3. 预先约定</td>
+                <td>相差不到 20 人就不以留存为由扩量；达标亦结合成本与分组质量拍板。现场报名便利性另列目标</td>
+              </tr>
+              <tr>
+                <td>4. 七天后</td>
+                <td>报名 400 对 700，主动复访 90 对 92（每千人多 2 人），未过门槛；单个人换走另一条路会怎样，此表未知</td>
+              </tr>
+              <tr>
+                <td>5. 下一步</td>
+                <td>暂不按复访扩量，先查跨端记录；下轮若测活动后提醒，固定同一入口另设分组，预分主动复访与点提醒</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="cover-question">如果 AI 替我省下一小时，我愿用几分钟翻到拿不准的那页原文；剩下的时间，陪家人吃顿晚饭，或者出去散个步。</p>
+          <p class="meta-note">完整开源书稿与工具模板：github.com/rijay/cognitive-insulin-resistance</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+    <p id="notesContent"></p>
+  </aside>
+
+  <script>
+    (() => {
+      const track = document.getElementById('track');
+      const viewport = document.getElementById('viewport');
+      const slides = Array.from(track.querySelectorAll('.slide'));
+      const total = slides.length;
+      const picker = document.getElementById('slidePicker');
+      const counter = document.getElementById('pageCounter');
+      const progressBar = document.getElementById('progressBar');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const fsBtn = document.getElementById('fsBtn');
+      const notesToggle = document.getElementById('notesToggle');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesContent = document.getElementById('notesContent');
+      const revealDay7Btn = document.getElementById('revealDay7Btn');
+
+      slides.forEach((s, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = s.dataset.title || `${idx + 1}`;
+        picker.appendChild(opt);
+      });
+
+      let currentIndex = 0;
+      let currentX = 0;
+      let targetX = 0;
+      let velocityX = 0;
+      let animId = null;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function updateChrome(index) {
+        const slide = slides[index];
+        const isDark = slide.dataset.dark === 'true';
+        document.body.dataset.darkSlide = isDark ? 'true' : 'false';
+        picker.value = String(index);
+        counter.textContent = `${index + 1} / ${total}`;
+        progressBar.style.width = `${((index + 1) / total) * 100}%`;
+        notesContent.textContent = slide.dataset.notes || '';
+        history.replaceState(null, '', `#slide-${index + 1}`);
+      }
+
+      function stepSpring() {
+        const stiffness = 0.22;
+        const damping = 0.72;
+        const displacement = targetX - currentX;
+        velocityX = velocityX * damping + displacement * stiffness;
+        currentX += velocityX;
+
+        if (Math.abs(displacement) < 0.5 && Math.abs(velocityX) < 0.5) {
+          currentX = targetX;
+          velocityX = 0;
+          track.style.transform = `translate3d(${currentX}px, 0, 0)`;
+          animId = null;
+          return;
+        }
+        track.style.transform = `translate3d(${currentX}px, 0, 0)`;
+        animId = requestAnimationFrame(stepSpring);
+      }
+
+      function goToSlide(index, releaseVelocityPxPerFrame = 0) {
+        currentIndex = Math.max(0, Math.min(total - 1, index));
+        targetX = -currentIndex * window.innerWidth;
+        updateChrome(currentIndex);
+
+        if (prefersReducedMotion.matches) {
+          currentX = targetX;
+          velocityX = 0;
+          track.style.transform = `translate3d(${currentX}px, 0, 0)`;
+          return;
+        }
+        velocityX += releaseVelocityPxPerFrame;
+        if (!animId) {
+          animId = requestAnimationFrame(stepSpring);
+        }
+      }
+
+      prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+      picker.addEventListener('change', (e) => goToSlide(Number(e.target.value)));
+      revealDay7Btn.addEventListener('click', () => goToSlide(2));
+
+      notesToggle.addEventListener('change', () => {
+        notesDrawer.classList.toggle('open', notesToggle.checked);
+      });
+
+      fsBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goToSlide(currentIndex + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goToSlide(currentIndex - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goToSlide(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goToSlide(total - 1);
+        } else if (e.key === 'n' || e.key === 'N') {
+          e.preventDefault();
+          notesToggle.checked = !notesToggle.checked;
+          notesDrawer.classList.toggle('open', notesToggle.checked);
+        } else if (e.key === 'f' || e.key === 'F') {
+          e.preventDefault();
+          fsBtn.click();
+        }
+      });
+
+      // Pointer 1:1 drag with rubber-banding & momentum handoff
+      let dragging = false;
+      let dragCommitted = false;
+      let startX = 0;
+      let startY = 0;
+      let baseSlideX = 0;
+      let historyPoints = [];
+
+      function rubberband(overshoot, dim) {
+        const c = 0.52;
+        return (overshoot * dim * c) / (dim + c * Math.abs(overshoot));
+      }
+
+      viewport.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (e.target.closest('button, select, label, input, a')) return;
+        dragging = true;
+        dragCommitted = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        if (animId) {
+          cancelAnimationFrame(animId);
+          animId = null;
+        }
+        baseSlideX = currentX;
+        velocityX = 0;
+        historyPoints = [{ x: e.clientX, t: performance.now() }];
+      });
+
+      viewport.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (!dragCommitted) {
+          if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+          if (Math.abs(dy) > Math.abs(dx)) {
+            dragging = false;
+            return;
+          }
+          dragCommitted = true;
+          viewport.setPointerCapture?.(e.pointerId);
+        }
+
+        const minX = -(total - 1) * window.innerWidth;
+        const rawX = baseSlideX + dx;
+        if (rawX > 0) {
+          currentX = rubberband(rawX, window.innerWidth);
+        } else if (rawX < minX) {
+          currentX = minX + rubberband(rawX - minX, window.innerWidth);
+        } else {
+          currentX = rawX;
+        }
+        track.style.transform = `translate3d(${currentX}px, 0, 0)`;
+
+        const now = performance.now();
+        historyPoints.push({ x: e.clientX, t: now });
+        if (historyPoints.length > 5) historyPoints.shift();
+      });
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        if (!dragCommitted) return;
+
+        let vPxPerMs = 0;
+        if (historyPoints.length >= 2) {
+          const first = historyPoints[0];
+          const last = historyPoints[historyPoints.length - 1];
+          const dt = Math.max(1, last.t - first.t);
+          vPxPerMs = (last.x - first.x) / dt;
+        }
+
+        // Apple momentum projection
+        const decel = 0.994;
+        const projected = currentX + vPxPerMs * (decel / (1 - decel));
+        const nearestIndex = Math.round(-projected / window.innerWidth);
+        goToSlide(nearestIndex, vPxPerMs * 16.67);
+      }
+
+      viewport.addEventListener('pointerup', endDrag);
+      viewport.addEventListener('pointercancel', endDrag);
+
+      window.addEventListener('resize', () => {
+        currentX = -currentIndex * window.innerWidth;
+        targetX = currentX;
+        track.style.transform = `translate3d(${currentX}px, 0, 0)`;
+      });
+
+      // Initialize from URL hash if present
+      const match = location.hash.match(/^#slide-(\d+)$/);
+      const initIdx = match ? Math.max(0, Math.min(total - 1, Number(match[1]) - 1)) : 0;
+      currentIndex = initIdx;
+      currentX = -initIdx * window.innerWidth;
+      targetX = currentX;
+      track.style.transform = `translate3d(${currentX}px, 0, 0)`;
+      updateChrome(initIdx);
+    })();
+  </script>
+</body>
+</html>
