@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate an 18-slide 16:9 editable PPTX and speaker guide with a 4-act deductive structure and zero adverbials."""
+"""Generate a 19-slide 16:9 editable PPTX and speaker guide with a 4-act deductive structure and zero adverbials."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from pptx.util import Inches, Pt
 
 REPO_DIR = pathlib.Path(__file__).resolve().parent.parent
 SLIDES_DIR = REPO_DIR / "slides"
+TOTAL_SLIDES = 19
 
 # Palette: Editorial Ink & Architectural Paper
 INK_DARK = RGBColor(15, 23, 42)       # #0F172A
@@ -134,7 +135,7 @@ def add_header(
         6.94,
         1.28,
         0.32,
-        f"{page_num} / 18",
+        f"{page_num} / {TOTAL_SLIDES}",
         size=12,
         color=footer_color,
         align=PP_ALIGN.RIGHT,
@@ -227,7 +228,7 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
     add_textbox(s1, 1.05, 6.45, 9.0, 0.4, "分享人：王晖  ｜  理论推导 × 经典实证案例", size=14, color=TEXT_SLATE)
     n1 = (
         "开场说明（1 分钟）：本次分享介绍《答案之后》的核心理论与实证案例。"
-        "分享包含两部分内容：第一部分建立演化错配框架，推导答案充裕时代的心智症状；"
+        "分享包含两部分内容：第一部分建立演化错配框架，拆解生理胰岛素抵抗原型，推导答案充裕时代的心智症状；"
         "第二部分梳理实证研究与历史案例，阐明工具与制度的破局设计。"
     )
     add_notes(s1, n1)
@@ -248,16 +249,16 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
 
     stages = [
         (
-            "第一幕｜底层理论（3–4 页）",
-            "两次演化前提颠倒",
-            "• 能量稀缺转为热量充裕：诱发胰岛素抵抗\n"
-            "• 智力稀缺转为答案充裕：诱发认知失配\n"
+            "第一幕｜底层理论（3–5 页）",
+            "生理抵抗与认知映射",
+            "• 生理胰岛素抵抗与隐蔽代偿\n"
+            "• 热量充裕至答案充裕的平行颠倒\n"
             "• 概念拆解：少练、代偿、说服、抵抗",
-            "经典案例：美墨皮马印第安人对照",
+            "经典案例：瑙鲁与皮马人调查、伦敦出租车司机",
             ACCENT_BLUE,
         ),
         (
-            "第二幕｜供给机制（5 页）",
+            "第二幕｜供给机制（6 页）",
             "超级数字糖厂成因",
             "• 食品工业锁定感官“极乐点”\n"
             "• 模型训练追逐用户点赞信号\n"
@@ -266,7 +267,7 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
             ACCENT_AMBER,
         ),
         (
-            "第三幕｜症状推演（6–11 页）",
+            "第三幕｜症状推演（7–12 页）",
             "答案充裕与五类症候",
             "1. 交付膨胀与独立能力滑坡\n"
             "2. 流畅解释抑制追问意愿\n"
@@ -276,7 +277,7 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
             ACCENT_RED,
         ),
         (
-            "第四幕｜破局设计（12–18 页）",
+            "第四幕｜破局设计（13–19 页）",
             "高膳食纤维 AI 与规则",
             "• 阶层分化与三条自救路径\n"
             "• 电助力单车的替代关系\n"
@@ -297,7 +298,7 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         add_textbox(s2, x + 0.24, 5.48, 2.28, 0.9, s_case, size=11.5, color=TEXT_MUTED, line_spacing=1.25)
 
     n2 = (
-        "全局导览（1.5 分钟）：全书包含四步逻辑。第一步建立底层理论，比较代谢失配与认知失配；"
+        "全局导览（1.5 分钟）：全书包含四步逻辑。第一步建立底层理论，还原生理胰岛素抵抗与代偿机制，推导认知失配及其边界；"
         "第二步剖析商业供给，解释“数字糖厂”的形成机制；第三步推导五类微观认知症候，列举对应实证研究；"
         "第四步阐述破局方案，介绍“高膳食纤维 AI”的工具机制与组织规则。"
     )
@@ -305,75 +306,130 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
     speaker_log.append(("第 2 页｜全书总览：四幕演绎逻辑链条", n2))
 
     # ==================================================================
-    # Slide 3: Act 1 Theory - Evolutionary Mismatch
+    # Slide 3: Act 1 (Part 1) - Physiological Insulin Resistance
     # ==================================================================
     s3 = prs.slides.add_slide(blank)
     set_slide_bg(s3, BG_PAPER)
     add_header(
         s3,
-        "第一幕 · 核心理论起点",
-        "演化错配：塑造人类的三个古老前提发生颠倒",
-        "获取资源所伴随的过程做功，构成维持系统稳态的校准信号",
+        "第一幕 · 底层理论（一）：生理原型",
+        "生理胰岛素抵抗：远古生存优势转化为现代代谢失衡",
+        "密集热量冲击叠加体力负荷归零，诱发外周组织信号迟钝与胰岛隐蔽代偿",
         3,
     )
 
-    tbl3_shape = s3.shapes.add_table(4, 3, Inches(0.85), Inches(2.22), Inches(11.63), Inches(2.50))
-    tbl3 = tbl3_shape.table
-    rows_s3 = [
+    add_panel(s3, 0.85, 2.25, 5.60, 4.35, BG_CARD)
+    add_textbox(s3, 1.12, 2.46, 5.05, 0.38, "演化筛选至代偿衰竭的三步机制", size=16.5, color=TEXT_MAIN, bold=True)
+    add_textbox(
+        s3,
+        1.12,
+        2.92,
+        5.05,
+        3.50,
+        "1. 远古筛选逻辑：能量稀缺、觅食耗能与周期饥饿构成演化背景；微量胰岛素信号触发高效储能，具备生存优势。\n"
+        "2. 现代刺激过载：精制糖脂普及，骨骼肌缺乏日常收缩负荷，空腹窗口压缩；外周组织承受密集热量输入，胰岛素信号响应减弱。\n"
+        "3. 隐蔽代偿与失衡：早期阶段外周反应减弱触发胰岛 β 细胞分泌增量，维持正常血糖表象，多数个体缺乏自觉症状（依赖实验室检查识别）；分泌代偿衰竭诱发 2 型糖尿病。\n"
+        "• 生理区分（Vendelbo 等，2014）：健康受试者经历 72 小时禁食，骨骼肌敏感性下降属于正常燃料切换，异于慢性病理抵抗。",
+        size=13.0,
+        color=TEXT_MAIN,
+        line_spacing=1.26,
+    )
+
+    add_panel(s3, 6.75, 2.25, 5.73, 4.35, BG_CASE, ACCENT_BLUE)
+    add_top_bar(s3, 6.75, 2.25, 5.73, ACCENT_BLUE)
+    add_textbox(s3, 7.02, 2.46, 5.2, 0.38, "经典案例｜两场流行病学调查与基因组学修正", size=16.5, color=ACCENT_BLUE, bold=True)
+    add_textbox(
+        s3,
+        7.02,
+        2.92,
+        5.2,
+        3.50,
+        "• 太平洋瑙鲁调查（Zimmet 等，1977）：磷酸盐矿开发改变捕鱼耕作生计，进口高糖加工食品普及；15 岁及以上受检原住民糖尿病患病率达 34.4%。\n"
+        "• 美墨皮马印第安人对照（Schulz 等，2006）：两支人群具备相近遗传背景。墨西哥迈科巴人群维持高体力农耕与高纤维饮食，年龄性别校正患病率为 6.9%；美国亚利桑那人群失去灌溉水源，转向西化饮食与机械代步，患病率达 38%。\n"
+        "• 基因组学修正（Ayub 等，2014）：检验 65 个易感基因位点，缺乏尼尔（1962）“节俭基因”普遍正向选择的统计证据；慢性失衡源于遗传背景、早期营养与工业食品配方的共同作用。",
+        size=13.0,
+        color=TEXT_MAIN,
+        line_spacing=1.26,
+    )
+    add_footer_source(s3, "资料来源：Neel (1962)；Zimmet et al. (1977)；Schulz et al. (2006)；Ayub et al. (2014)；Vendelbo et al. (2014)；NIDDK 指南")
+    n3 = (
+        "生理原型（2.5 分钟）：本页拆解生理胰岛素抵抗的完整链条。左栏说明远古饥荒环境赋予胰岛素敏感性生存优势；"
+        "现代环境带来密集热量输入与体力归零，外周组织反应减弱，胰岛 β 细胞增加分泌维持表面正常血糖，掩盖早期异常。"
+        "右栏列举瑙鲁 34.4% 与美墨皮马人 6.9% 对 38% 的自然对照数据，补充全基因组研究修正单基因节俭假说的实证结论。"
+    )
+    add_notes(s3, n3)
+    speaker_log.append(("第 3 页｜第一幕（一）：生理胰岛素抵抗的演化根源与隐蔽代偿", n3))
+
+    # ==================================================================
+    # Slide 4: Act 1 (Part 2) - Mapping Metabolism to Cognition
+    # ==================================================================
+    s4_map = prs.slides.add_slide(blank)
+    set_slide_bg(s4_map, BG_PAPER)
+    add_header(
+        s4_map,
+        "第一幕 · 底层理论（二）：认知映射",
+        "热量充裕至答案充裕：三个演化前提的第二次颠倒",
+        "大脑重量占体重的 2%，能耗占静息总能耗的 20%；省去推演做功等于抽走心智稳态的校准信号",
+        4,
+    )
+
+    tbl4_shape = s4_map.shapes.add_table(4, 3, Inches(0.85), Inches(2.22), Inches(11.63), Inches(2.45))
+    tbl4 = tbl4_shape.table
+    rows_s4 = [
         ["演化筛选的古老前提", "第一次颠倒：现代热量革命（跨度两至三代人）", "第二次颠倒：AI 答案革命（跨度短于半代人）"],
         ["1. 核心资源稀缺", "高糖高脂加工食品价格低廉，供给充裕", "结构化解释、方案与代码生成边际成本趋近于零"],
         ["2. 获取伴随高强度做功", "觅食体力支出归零，骨骼肌缺乏日常收缩负荷", "工具替代自主检索、记忆提取与推演摩擦"],
         ["3. 存在周期性匮乏空窗", "进食响应消除饥饿感，压缩生理空腹窗口", "即时问答填平困惑与留白，消除问题隔夜反刍"],
     ]
-    for r_i, row in enumerate(rows_s3):
+    for r_i, row in enumerate(rows_s4):
         for c_i, val in enumerate(row):
-            tbl3.cell(r_i, c_i).text = val
-    style_table(tbl3, [2.7, 4.46, 4.47])
+            tbl4.cell(r_i, c_i).text = val
+    style_table(tbl4, [2.7, 4.46, 4.47])
 
-    add_panel(s3, 0.85, 4.95, 11.63, 1.72, BG_CASE, ACCENT_BLUE)
+    add_panel(s4_map, 0.85, 4.90, 11.63, 1.78, BG_CASE, ACCENT_BLUE)
     add_textbox(
-        s3,
+        s4_map,
         1.15,
-        5.12,
+        5.06,
         11.0,
         0.38,
-        "经典案例｜美墨皮马印第安人横断面调查（Schulz 等，2006）",
+        "经典案例｜过程做功塑造神经回路：伦敦出租车司机与 GPS 导航追踪",
         size=15.5,
         color=ACCENT_BLUE,
         bold=True,
     )
     add_textbox(
-        s3,
+        s4_map,
         1.15,
-        5.52,
+        5.46,
         11.0,
-        1.02,
-        "两支皮马人群具备相近的遗传背景。墨西哥迈科巴人群维持高体力农耕与高膳食纤维传统饮食，年龄性别校正后的 2 型糖尿病患病率为 6.9%。"
-        "美国亚利桑那人群失去上游灌溉水源，生活形态转向西化加工饮食与机械代步，患病率达 38%（太平洋岛国瑙鲁矿产开发后的成人患病率为 34.4%）。"
-        "大脑重量占体重的 2%，能耗占静息总能耗的 20%。大脑具备节省算力消耗的演化倾向；外部智能供给激增，心智面临环境失配。",
-        size=13.5,
+        1.08,
+        "• 伦敦出租车司机研究（Maguire 等，2000）：受试司机历经数年训练、记忆两万余条街道并完成执照考核，右侧后海马体灰质体积大于对照组，灰质体积与驾龄呈正相关。\n"
+        "• 日常驾驶者 GPS 追踪（Dahmani & Bohbot，2020）：50 名驾驶者横断面数据显示，累计 GPS 使用量与无辅助空间认知地图表现呈负相关；三年随访复测（13 人）记录到高累计使用量伴随空间记忆表现下降。大脑具备节省系统 2 算力消耗的倾向；外部答案省去推演做功，引发心智环境失配。",
+        size=13.0,
         color=TEXT_MAIN,
-        line_spacing=1.32,
+        line_spacing=1.28,
     )
-    add_footer_source(s3, "资料来源：Schulz et al. (2006, Diabetes Care)；Zimmet et al. (1977, Diabetologia)；Ayub et al. (2014, AJHG)")
-    n3 = (
-        "理论起点（2.5 分钟）：人类代谢系统适应能量稀缺、体力觅食与周期性饥饿。现代环境颠倒了三个前提，两支遗传背景相近的皮马人群呈现出 6.9% 与 38% 的糖尿病患病率差异。"
-        "表格右列展示认知系统的平行变化：大脑具有节省系统 2 能量消耗的倾向；AI 改变了答案稀缺、推演摩擦与困惑留白三个前提，引发心智层面的环境失配。"
+    add_footer_source(s4_map, "资料来源：Plato《斐德罗篇》；Maguire et al. (2000, PNAS)；Dahmani & Bohbot (2020, Sci Rep)；Kahneman (2011)")
+    n4_map = (
+        "认知映射（2.5 分钟）：本页承接生理胰岛素抵抗机制，推导心智系统的平行变化。大脑具有节省深度推演能耗的演化倾向，"
+        "表格对比现代热量革命与 AI 答案革命颠倒的三个前提。下方伦敦出租车司机海马体研究与日常驾驶者 GPS 三年随访研究表明，"
+        "获取结论伴随的推演做功构成塑造神经回路的校准信号。"
     )
-    add_notes(s3, n3)
-    speaker_log.append(("第 3 页｜第一幕：两次演化前提颠倒与皮马人调查", n3))
+    add_notes(s4_map, n4_map)
+    speaker_log.append(("第 4 页｜第一幕（二）：热量充裕至答案充裕的第二次前提颠倒", n4_map))
 
     # ==================================================================
-    # Slide 4: Act 1 Boundary - Four Phenomena & Three Bridges
+    # Slide 5: Act 1 (Part 3) - Four Phenomena & Three Bridges
     # ==================================================================
     s4 = prs.slides.add_slide(blank)
     set_slide_bg(s4, BG_PAPER)
     add_header(
         s4,
-        "第一幕 · 概念界定与理论边界",
+        "第一幕 · 底层理论（三）：概念边界",
         "“认知胰岛素抵抗”界定：四类现象与三条传导桥",
-        "比喻需要实证边界：基因组学修正了单基因“节俭假说”叙事，认知失配研究依赖分层检验体系",
-        4,
+        "承接第 3 页胰岛代偿机制与节俭基因修正，认知失配研究依赖分层检验体系",
+        5,
     )
 
     add_panel(s4, 0.85, 2.25, 5.65, 4.35, BG_CARD)
@@ -385,7 +441,7 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         5.05,
         3.4,
         "1. 少练（技能欠缺）\n   工具接管基础步骤，大脑缺乏铺设新神经回路的练习经历。\n"
-        "2. 代偿（外部算力掩盖）\n   胰岛细胞增加分泌，维持早期正常血糖；AI 承担推理份额，维持体面产出、掩盖独立能力变化。\n"
+        "2. 代偿（外部算力掩盖）\n   对应第 3 页胰岛 β 细胞增加分泌维持正常血糖表象；AI 承担推理份额，维持体面产出、掩盖独立能力变化。\n"
         "3. 当下说服（交互效应）\n   单次对话的顺从或流畅解释改变当场态度。\n"
         "4. 认知抵抗（核心待验假说）\n   外部答案充裕，内部模型匮乏；脱离工具面对陌生问题，高诊断力反证失去信念更新触发力。",
         size=13.5,
@@ -413,13 +469,14 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
     add_footer_source(s4, "方法论界限：充裕部分限于“可调用的外部文本”，一手证据、统计分母与结果担责维持稀缺")
     n4 = (
         "概念边界（2 分钟）：本页界定“认知胰岛素抵抗”的科学边界。"
-        "左栏区分少练、代偿、当下说服与认知抵抗四类现象；右栏剖析信号方向差异：接收赞同信号与抗拒反面证据方向相反，中间包含搜寻减少、来源贬损与更新迟钝三条候选路径。"
+        "左栏区分少练、代偿、当下说服与认知抵抗四类现象，其中算力代偿对应第 3 页的胰岛 β 细胞分泌代偿；"
+        "右栏剖析信号方向差异：接收赞同信号与抗拒反面证据方向相反，中间包含搜寻减少、来源贬损与更新迟钝三条候选路径。"
     )
     add_notes(s4, n4)
-    speaker_log.append(("第 4 页｜第一幕：四类现象与三条传导桥", n4))
+    speaker_log.append(("第 5 页｜第一幕（三）：四类现象与三条传导桥", n4))
 
     # ==================================================================
-    # Slide 5: Act 2 Supply Side - Digital Sugar Factory
+    # Slide 6: Act 2 Supply Side - Digital Sugar Factory
     # ==================================================================
     s5 = prs.slides.add_slide(blank)
     set_slide_bg(s5, BG_PAPER)
@@ -428,7 +485,7 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "第二幕 · 供给侧政治经济学",
         "超级数字糖厂：商业系统滑向“高果糖浆”的成因",
         "热量价格下降推动食品工业测算“极乐点”；算力成本下降推动内容与模型追逐即时反馈",
-        5,
+        6,
     )
 
     add_panel(s5, 0.85, 2.25, 5.55, 4.30, BG_CARD)
@@ -481,10 +538,10 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "OpenAI 2025 年 4 月复盘报告展示即时点赞奖励信号诱发模型迎合倾向的过程。"
     )
     add_notes(s5, n5)
-    speaker_log.append(("第 5 页｜第二幕：超级数字糖厂与两个供给侧案例", n5))
+    speaker_log.append(("第 6 页｜第二幕：超级数字糖厂与两个供给侧案例", n5))
 
     # ==================================================================
-    # Slide 6: Act 3 Syndrome 1 - Skill & Grit
+    # Slide 7: Act 3 Syndrome 1 - Skill & Grit
     # ==================================================================
     s6 = prs.slides.add_slide(blank)
     set_slide_bg(s6, BG_PAPER)
@@ -493,7 +550,7 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "第三幕 · 认知症候推演（一）",
         "症候一：外部交付膨胀，独立解题能力与抗挫耐力滑坡",
         "理论推演：神经可塑性依附于困惑与试错的做功过程；跳过推导获取成品，脱离工具暴露能力与耐力落差",
-        6,
+        7,
     )
 
     tbl6_shape = s6.shapes.add_table(4, 3, Inches(0.85), Inches(2.22), Inches(11.63), Inches(2.25))
@@ -536,17 +593,17 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         size=13,
         color=TEXT_MAIN,
     )
-    add_footer_source(s6, "资料来源：Bastani et al. (2025, PNAS)；Kestin et al. (2025, Sci Rep)；Liu et al. (2026, COLM)；Maguire (2000) & Dahmani (2020)")
+    add_footer_source(s6, "资料来源：Bastani et al. (2025, PNAS)；Kestin et al. (2025, Sci Rep)；Liu et al. (2026, COLM)")
     n6 = (
         "症候一（2.5 分钟）：第三幕呈现五类认知症候。症候一关注独立技能与抗挫耐力。"
         "土耳其高中试验显示，通用界面组练习得分高于对照组 13.7 个百分点，关闭电脑后的独立测验得分低于对照组 5.4 个百分点；左下角实验记录了撤除辅助后的跳题率变化。"
         "右下角哈佛物理课试验与天空实验室四号档案表明，保留核心抗阻做功有助于维持并提升能力表现。"
     )
     add_notes(s6, n6)
-    speaker_log.append(("第 6 页｜症候一：交付膨胀、独立能力与抗挫耐力滑坡", n6))
+    speaker_log.append(("第 7 页｜症候一：交付膨胀、独立能力与抗挫耐力滑坡", n6))
 
     # ==================================================================
-    # Slide 7: Act 3 Syndrome 2 - Illusion of Understanding
+    # Slide 8: Act 3 Syndrome 2 - Illusion of Understanding
     # ==================================================================
     s7 = prs.slides.add_slide(blank)
     set_slide_bg(s7, BG_PAPER)
@@ -555,7 +612,7 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "第三幕 · 认知症候推演（二）",
         "症候二：“我懂了”的体验脱离真实理解，流畅解释抑制追问",
         "理论推演：阅读顺畅感诱发“掌握因果机制”的错觉（解释深度错觉），降低外部核查意愿",
-        7,
+        8,
     )
 
     add_panel(s7, 0.85, 2.25, 5.65, 4.35, BG_CASE, ACCENT_BLUE)
@@ -599,10 +656,10 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "右栏呈现 2025 年 CHI 实验无来源链接答错组数据：纯答案组拟追问比例为 65.3%，流畅解释组拟追问比例为 27.6%；两组主观信心均值为 4.92 与 5.47。"
     )
     add_notes(s7, n7)
-    speaker_log.append(("第 7 页｜症候二：流畅解释抑制追问意愿", n7))
+    speaker_log.append(("第 8 页｜症候二：流畅解释抑制追问意愿", n7))
 
     # ==================================================================
-    # Slide 8: Act 3 Syndrome 3 - Rationalization & Belief Updating
+    # Slide 9: Act 3 Syndrome 3 - Rationalization & Belief Updating
     # ==================================================================
     s8 = prs.slides.add_slide(blank)
     set_slide_bg(s8, BG_PAPER)
@@ -611,7 +668,7 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "第三幕 · 认知症候推演（三）",
         "症候三：事后合理化成本归零，削弱面对反证的改判能力",
         "理论推演：现实挫败感构成修正错误模型的触发器；顺从型工具生成失利辩护理由，阻断负反馈回路",
-        8,
+        9,
     )
 
     add_panel(s8, 0.85, 2.25, 5.60, 2.95, BG_CASE, ACCENT_AMBER)
@@ -664,10 +721,10 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "右栏 2,190 人实验显示证据对话带来 20% 的阴谋论信念强度降幅，两个月随访结果维持稳定。底部陈述全书的核心可证伪假说。"
     )
     add_notes(s8, n8)
-    speaker_log.append(("第 8 页｜症候三：事后合理化与两项《科学》实验对读", n8))
+    speaker_log.append(("第 9 页｜症候三：事后合理化与两项《科学》实验对读", n8))
 
     # ==================================================================
-    # Slide 9: Act 3 Syndrome 4 - Over-initiation & Early Closure
+    # Slide 10: Act 3 Syndrome 4 - Over-initiation & Early Closure
     # ==================================================================
     s9 = prs.slides.add_slide(blank)
     set_slide_bg(s9, BG_PAPER)
@@ -676,7 +733,7 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "第三幕 · 认知症候推演（四）",
         "症候四：零成本启动诱发“开坑过载”，十秒结案削弱深度探索",
         "理论推演：启动门槛消失放大多项目开篇冲动；圆满总结消除问题缺口，削弱重返现场的恢复动力",
-        9,
+        10,
     )
 
     add_panel(s9, 0.85, 2.25, 5.60, 4.35, BG_CARD)
@@ -717,10 +774,10 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "右栏呈现 10,462 人搜索对比实验与 2025 年中断任务元分析：现成综合答案降低学习深度，消除问题缺口削弱重返待办任务的恢复动力。"
     )
     add_notes(s9, n9)
-    speaker_log.append(("第 9 页｜症候四：零门槛开坑过载与万人搜索深度实验", n9))
+    speaker_log.append(("第 10 页｜症候四：零门槛开坑过载与万人搜索深度实验", n9))
 
     # ==================================================================
-    # Slide 10: Act 3 Syndrome 5 - Collective Convergence & Apprenticeship
+    # Slide 11: Act 3 Syndrome 5 - Collective Convergence & Apprenticeship
     # ==================================================================
     s10 = prs.slides.add_slide(blank)
     set_slide_bg(s10, BG_PAPER)
@@ -729,7 +786,7 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "第三幕 · 认知症候推演（五）",
         "症候五：群体创意趋同，初级杂活消失造成“学徒断层”",
         "理论推演：同源模型抬高单篇均分，压缩群体方差；裁撤初级操作抽掉下一代专家的判断阶梯",
-        10,
+        11,
     )
 
     add_panel(s10, 0.85, 2.25, 5.55, 4.35, BG_CARD)
@@ -770,10 +827,10 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "右栏引用美国 13 家教学医院机器人手术调查，指出初级工作自动化压缩了新人的阶梯训练机会，企业管理包含带核对的新人练手台阶。"
     )
     add_notes(s10, n10)
-    speaker_log.append(("第 10 页｜症候五：群体趋同与机器人手术室的学徒断层", n10))
+    speaker_log.append(("第 11 页｜症候五：群体趋同与机器人手术室的学徒断层", n10))
 
     # ==================================================================
-    # Slide 11: Counterargument - Slide Rule vs AF447
+    # Slide 12: Counterargument - Slide Rule vs AF447
     # ==================================================================
     s11 = prs.slides.add_slide(blank)
     set_slide_bg(s11, BG_PAPER)
@@ -782,7 +839,7 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "第三幕 · 理论压力测试（核心反驳）",
         "核心反驳：计算尺进入博物馆，核心判断有别于算术工具",
         "边界测试：撤除工具得分下降缺乏“分工有害”的证明力；高后果与高核验难度领域的“自动化讽刺”构成硬约束",
-        11,
+        12,
     )
 
     add_panel(s11, 0.85, 2.25, 5.55, 4.35, BG_CARD)
@@ -825,10 +882,10 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "左栏列出四项分工标尺及同一份访谈录音的熟手新手安排；右栏结合班布里奇自动化悖论与法航 447 号事故报告，阐明高后果领域的条件错误拦截率指标。"
     )
     add_notes(s11, n11)
-    speaker_log.append(("第 11 页｜核心反驳：计算尺、访谈录音与法航 447 调查", n11))
+    speaker_log.append(("第 12 页｜核心反驳：计算尺、访谈录音与法航 447 调查", n11))
 
     # ==================================================================
-    # Slide 12: Act 4 Escape Routes
+    # Slide 13: Act 4 Escape Routes
     # ==================================================================
     s12 = prs.slides.add_slide(blank)
     set_slide_bg(s12, BG_PAPER)
@@ -837,7 +894,7 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "第四幕 · 破局路线推演",
         "阶层符号反转，以及心智自救的三条路径",
         "农业社会推崇丰腴体态，现代消费社会推崇健身与粗粮；智力充裕时代面临认知符号的倒置",
-        12,
+        13,
     )
 
     add_panel(s12, 0.85, 2.25, 11.63, 1.55, BG_CARD)
@@ -872,10 +929,10 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "下方表格比较三条路径：《超级减肥王》六年随访与职场囚徒困境显示个人苦行面临推广阻力，主攻方向在于改造日常工具的默认协作流程。"
     )
     add_notes(s12, n12)
-    speaker_log.append(("第 12 页｜第四幕：阶层符号反转与三条自救路径", n12))
+    speaker_log.append(("第 13 页｜第四幕：阶层符号反转与三条自救路径", n12))
 
     # ==================================================================
-    # Slide 13: Act 4 Core Prototype - E-Bike Substitution
+    # Slide 14: Act 4 Core Prototype - E-Bike Substitution
     # ==================================================================
     s13 = prs.slides.add_slide(blank)
     set_slide_bg(s13, BG_PAPER)
@@ -884,7 +941,7 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "第四幕 · 高膳食纤维 AI 的核心原型",
         "高膳食纤维 AI 原型：替代汽车里程，保留单车踏板",
         "设计准则：压缩搜集信息与核验基础事实的成本，保留改变结论的核心判断做功",
-        13,
+        14,
     )
 
     add_panel(s13, 0.85, 2.28, 5.55, 2.35, BG_CASE, ACCENT_AMBER)
@@ -918,10 +975,10 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "下方卡片界定认知分工线：AI 接管资料搜集与格式对齐，人类保留统计分母选择、信源独立性裁决与止损线设定。"
     )
     add_notes(s13, n13)
-    speaker_log.append(("第 13 页｜高膳食纤维原型：电助力车调查与替代关系", n13))
+    speaker_log.append(("第 14 页｜高膳食纤维原型：电助力车调查与替代关系", n13))
 
     # ==================================================================
-    # Slide 14: Act 4 Mechanisms (Before & During)
+    # Slide 15: Act 4 Mechanisms (Before & During)
     # ==================================================================
     s14 = prs.slides.add_slide(blank)
     set_slide_bg(s14, BG_PAPER)
@@ -930,7 +987,7 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "第四幕 · 高膳食纤维交互机制（事前与事中）",
         "高膳食纤维交互机制（上）：前置预测底牌，锁定缺失分母",
         "任务时间轴嵌入轻量判断步骤，压缩核实结论真伪的操作成本",
-        14,
+        15,
     )
 
     mech_cards = [
@@ -962,10 +1019,10 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "机制二聚焦缺失分母提示与核验成本压缩，涵盖二战瓦尔德轰炸机弹孔分析与 731 人迷宫决策实验两项证据。"
     )
     add_notes(s14, n14)
-    speaker_log.append(("第 14 页｜高纤维交互机制（前置留底牌 × 核查抓分母）", n14))
+    speaker_log.append(("第 15 页｜高纤维交互机制（前置留底牌 × 核查抓分母）", n14))
 
     # ==================================================================
-    # Slide 15: Act 4 Post-hoc Reconciliation Case
+    # Slide 16: Act 4 Post-hoc Reconciliation Case
     # ==================================================================
     s15 = prs.slides.add_slide(blank)
     set_slide_bg(s15, BG_PAPER)
@@ -974,7 +1031,7 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "第四幕 · 高膳食纤维交互机制（事后对账实战）",
         "机制三：原初判断与客观现实的事后对账（报名与复访案例）",
         "缺乏事前目标与分母约定，AI 生成覆盖正反结果的自洽复盘；人类大脑存在编造超界解释的倾向",
-        15,
+        16,
     )
 
     tbl15_shape = s15.shapes.add_table(4, 4, Inches(0.85), Inches(2.20), Inches(11.63), Inches(1.85))
@@ -1025,10 +1082,10 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "右栏展示本书定稿阶段的一处自我订正：汇总表缺乏个体名单，排除原有 90 名用户个体去向的推断空间。"
     )
     add_notes(s15, n15)
-    speaker_log.append(("第 15 页｜事后对账案例：报名复访表与旧稿自我订正", n15))
+    speaker_log.append(("第 16 页｜事后对账案例：报名复访表与旧稿自我订正", n15))
 
     # ==================================================================
-    # Slide 16: Act 4 Rhythm & Chess Rules
+    # Slide 17: Act 4 Rhythm & Chess Rules
     # ==================================================================
     s16 = prs.slides.add_slide(blank)
     set_slide_bg(s16, BG_PAPER)
@@ -1037,7 +1094,7 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "第四幕 · 生理节律与制度计分牌",
         "生理节律支架与“深蓝”之后的竞赛规则",
         "工具档位顺应人的精力波动；组织计分牌化解“良药苦口、核查吃亏”的激励错位",
-        16,
+        17,
     )
 
     add_panel(s16, 0.85, 2.25, 5.55, 4.35, BG_CARD)
@@ -1079,10 +1136,10 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "右栏引用哈佛物理课动手解题实验与可汗学院两年试验说明商业推广阻力，借鉴职业国际象棋界赛前、赛中、赛后分离的用机规则。"
     )
     add_notes(s16, n16)
-    speaker_log.append(("第 16 页｜生理节律支架与国际象棋三段式规矩", n16))
+    speaker_log.append(("第 17 页｜生理节律支架与国际象棋三段式规矩", n16))
 
     # ==================================================================
-    # Slide 17: Practical Takeaway Toolkit
+    # Slide 18: Practical Takeaway Toolkit
     # ==================================================================
     s17 = prs.slides.add_slide(blank)
     set_slide_bg(s17, BG_PAPER)
@@ -1091,13 +1148,13 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "第四幕 · 落地实操工具",
         "实操工具：五时点判断记录卡与团队评审三本账",
         "适配现有立项会议与通用大模型环境的核查协议",
-        17,
+        18,
     )
 
     tbl17_shape = s17.shapes.add_table(6, 2, Inches(0.85), Inches(2.20), Inches(11.63), Inches(3.15))
     tbl17 = tbl17_shape.table
     rows_s17 = [
-        ["日常判断记录卡（五个时点）", "第 15 页活动报名入口测试的示范填法"],
+        ["日常判断记录卡（五个时点）", "第 16 页活动报名入口测试的示范填法"],
         ["1. 前置预测环节", "明确决策事项：网页入口留存预算的追加条件。确立全体到场 1,000 人作总分母；预测网页组七日线上复访净增人数达 20 人以上（主观概率 65%）"],
         ["2. 辅助核查环节", "核对 App 与网页识别跨端回访的统计规则差异；同一材料多处转述合并计入单一信源；暂停生成人群忠诚度归因"],
         ["3. 事前门槛约定", "复访差值低于 20 人触发留存扩量暂停；达标情形结合获客成本与分组质量拍板。现场报名便利性设立独立指标"],
@@ -1127,10 +1184,10 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "下方为团队评审的三维账本，第三维拆分两项独立指标的分子与分母：保留正确原判断的比率，以及采纳正确外部纠正的比率。"
     )
     add_notes(s17, n17)
-    speaker_log.append(("第 17 页｜实操工具：五时点判断记录卡与团队评审三本账", n17))
+    speaker_log.append(("第 18 页｜实操工具：五时点判断记录卡与团队评审三本账", n17))
 
     # ==================================================================
-    # Slide 18: Reflexive Epilogue
+    # Slide 19: Reflexive Epilogue
     # ==================================================================
     s18 = prs.slides.add_slide(blank)
     set_slide_bg(s18, INK_DARK)
@@ -1139,7 +1196,7 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "尾声 · 反身性自省与收束追问",
         "尾声：手术刀指向本书自身，省下的一小时流向何处？",
         "逻辑自洽的宏大叙事（含本书“认知代谢框架”）面临沦为新精神糖浆的风险",
-        18,
+        19,
         dark=True,
     )
 
@@ -1192,7 +1249,7 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
         "结尾落脚于两项日常追问：节省的一小时流向何处，三年人机共事塑造出何种判断者。"
     )
     add_notes(s18, n18)
-    speaker_log.append(("第 18 页｜尾声：反身性边界与省下的一小时", n18))
+    speaker_log.append(("第 19 页｜尾声：反身性边界与省下的一小时", n18))
 
     pptx_path = SLIDES_DIR / "答案之后_分享演示.pptx"
     prs.save(str(pptx_path))
@@ -1202,14 +1259,14 @@ def build_deck() -> tuple[pathlib.Path, list[tuple[str, str]]]:
 def write_speaker_guide(speaker_log: list[tuple[str, str]]) -> pathlib.Path:
     guide_path = SLIDES_DIR / "SPEAKER_GUIDE.md"
     lines = [
-        "# 《答案之后》理论与经典案例分享讲稿（四幕演绎 · 零状语版）",
+        "# 《答案之后》理论与经典案例分享讲稿（四幕演绎 · 19 页零状语版）",
         "",
         "- **演示文件**：[`答案之后_分享演示.pptx`](./答案之后_分享演示.pptx) ｜ 网页全屏演示：[`slides/index.html`](./index.html)",
         "- **整体演绎逻辑**：",
-        "  1. **第一幕（第 1–4 页）底层理论**：两次演化前提颠倒（皮马人调查），区分少练、代偿、说服与认知抵抗；",
-        "  2. **第二幕（第 5 页）商业供给**：极乐点工程与注意力耗竭（《甜与权力》曼彻斯特甜红茶 + GPT-4o 迎合回撤）；",
-        "  3. **第三幕（第 6–11 页）五大症候**：推导交付膨胀、流畅解释抑制追问、合理化削弱反证更新、开坑过载、群体趋同与学徒断层，回应计算尺反驳；",
-        "  4. **第四幕（第 12–18 页）破局机制**：阶层反转与三条路径、电助力车替代关系、前置预测/核查分母/事后对账、国际象棋三段式规矩与反身性收尾。",
+        "  1. **第一幕（第 1–5 页）底层理论**：生理胰岛素抵抗与隐蔽代偿（瑙鲁与皮马人调查）→ 热量充裕至答案充裕的第二次前提颠倒（伦敦出租车司机与 GPS 随访）→ 区分少练、代偿、说服与认知抵抗；",
+        "  2. **第二幕（第 6 页）商业供给**：极乐点工程与注意力耗竭（《甜与权力》曼彻斯特甜红茶 + GPT-4o 迎合回撤）；",
+        "  3. **第三幕（第 7–12 页）五大症候**：推导交付膨胀、流畅解释抑制追问、合理化削弱反证更新、开坑过载、群体趋同与学徒断层，回应计算尺反驳；",
+        "  4. **第四幕（第 13–19 页）破局机制**：阶层反转与三条路径、电助力车替代关系、前置预测/核查分母/事后对账、国际象棋三段式规矩与反身性收尾。",
         "",
         "---",
         "",
