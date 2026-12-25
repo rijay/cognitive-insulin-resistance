@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build FULL_BOOK.md from modular chapters and appendices, and validate links and editorial metrics."""
+"""Build FULL_BOOK.md from modular chapter and appendix Markdown files and validate links."""
 
 from __future__ import annotations
 
@@ -10,24 +10,26 @@ import sys
 REPO_DIR = pathlib.Path(__file__).resolve().parent.parent
 
 SECTIONS: list[tuple[str, str, str]] = [
-    ("ch-00", "序　多了三百个名字", "chapters/00-prologue.md"),
-    ("part-1", "第一部　交出去的是什么", ""),
-    ("ch-01", "第一章　合上电脑以后", "chapters/01-after-closing-the-laptop.md"),
-    ("ch-02", "第二章　谁还需要计算尺", "chapters/02-who-needs-a-slide-rule.md"),
-    ("ch-03", "第三章　丰裕的代价", "chapters/03-the-price-of-abundance.md"),
-    ("part-2", "第二部　人为什么肯相信", ""),
-    ("ch-04", "第四章　一艘船怎样错过了自己的位置", "chapters/04-how-a-ship-lost-its-position.md"),
-    ("ch-05", "第五章　永远站在我这边的律师", "chapters/05-the-lawyer-always-on-my-side.md"),
-    ("ch-06", "第六章　下一位专家在哪里", "chapters/06-where-is-the-next-expert.md"),
-    ("part-3", "第三部　把判断留在现场", ""),
-    ("ch-07", "第七章　今晚只想早点睡", "chapters/07-tonight-i-just-want-to-sleep.md"),
-    ("ch-08", "第八章　七天以后再看一次", "chapters/08-look-again-seven-days-later.md"),
-    ("ch-09", "第九章　我们究竟在奖励什么", "chapters/09-what-are-we-actually-rewarding.md"),
-    ("ch-10", "尾声　省下来的那一小时", "chapters/10-epilogue.md"),
-    ("part-app", "附录", ""),
-    ("app-a", "附录一　日常判断记录卡", "appendices/appendix-a-decision-cards.md"),
-    ("app-b", "附录二　一个月后，我们还能据证改判吗？一项研究设想", "appendices/appendix-b-research-proposal.md"),
-    ("app-c", "附录三　资料索引与章注", "appendices/appendix-c-notes-and-sources.md"),
+    ("ch-00", "序言　两次历史性的“前提大颠倒”与本书的方法论契约", "chapters/00-preface.md"),
+    ("vol-1", "第一卷　演化错配与超级数字糖厂", ""),
+    ("ch-01", "第一章　从能量稀缺到答案充裕：代谢类比的起点与医学边界", "chapters/01-evolutionary-mismatch.md"),
+    ("ch-02", "第二章　认知吝啬鬼的失配：卸载、代偿与“抵抗”的三重分野", "chapters/02-cognitive-offloading.md"),
+    ("ch-03", "第三章　超级数字糖厂：叙事果糖、极乐点算法与《甜与权力》的重演", "chapters/03-digital-sugar-empire.md"),
+    ("vol-2", "第二卷　认知代谢综合征：八大症候与正反实证", ""),
+    ("ch-04", "第四章　外挂虚胖与内核肌少：交付膨胀、耐力滑坡与虚假精通感", "chapters/04-clinical-syndromes-skill-grit.md"),
+    ("ch-05", "第五章　创意多囊与决断糖尿病：想法过载、行动糖基化与反证脱敏", "chapters/05-clinical-syndromes-pcos-belief.md"),
+    ("ch-06", "第六章　群体趋同、学徒断层与发育风险：组织与代际的隐性账单", "chapters/06-collective-and-structural-risks.md"),
+    ("vol-3", "第三卷　分工哲学与高膳食纤维 AI 设计学", ""),
+    ("ch-07", "第七章　如果 AI 永远在线：最强反驳、监督悖论与阶层体态大反转", "chapters/07-division-of-cognitive-labor.md"),
+    ("ch-08", "第八章　三条自救路线：反人性自律、心智版 GLP-1 与认知食欲的解剖", "chapters/08-three-escape-routes.md"),
+    ("ch-09", "第九章　高膳食纤维 AI 的核心架构：力矩传感电助力与六大交互机制", "chapters/09-high-fiber-mechanisms.md"),
+    ("ch-10", "第十章　好药苦口与商业悖论：用户留存、适当依赖与游戏的社会契约", "chapters/10-commercial-paradox-and-metrics.md"),
+    ("vol-4", "第四卷　动态人类与反身性审视", ""),
+    ("ch-11", "第十一章　状态耦合与反身性批判：生理节律、恢复窗口及本书自身的盲点", "chapters/11-state-coupling-and-reflexivity.md"),
+    ("vol-app", "附录与工具箱", ""),
+    ("app-a", "附录 A　怎样检验“认知抵抗”假说：可证伪实验方案", "appendices/appendix-a-experimental-protocol.md"),
+    ("app-b", "附录 B　日常高纤维工作工具箱：预测对账卡、控糖协议与团队防趋同清单", "appendices/appendix-b-decision-toolkit.md"),
+    ("app-c", "附录 C　研究依据、经典著作与原文核查索引", "appendices/appendix-c-references.md"),
 ]
 
 
@@ -48,7 +50,7 @@ def strip_nav(markdown_text: str) -> str:
 def rewrite_links_for_single_file(text: str, file_to_anchor: dict[str, str]) -> str:
     """Rewrite cross-file relative links to internal anchors in FULL_BOOK.md."""
     text = re.sub(
-        r"\(\.\./appendices/appendix-c-notes-and-sources\.md#(ref-\d+)\)",
+        r"\(\.\./appendices/appendix-c-references\.md#(ref-\d+)\)",
         r"(#\1)",
         text,
     )
@@ -63,7 +65,7 @@ def rewrite_links_for_single_file(text: str, file_to_anchor: dict[str, str]) -> 
 
 
 def validate_markdown_files() -> None:
-    """Validate relative links, anchors, and editorial constraints across all Markdown files."""
+    """Validate relative links across all Markdown files."""
     md_files = sorted(REPO_DIR.rglob("*.md"))
     link_pattern = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
     errors: list[str] = []
@@ -87,28 +89,10 @@ def validate_markdown_files() -> None:
                         f"{md_file.relative_to(REPO_DIR)} -> missing anchor #{anchor_part} in {path_part}"
                     )
 
-    # Audit chapter prose metrics (exclamation marks & bold density)
-    chapter_files = sorted((REPO_DIR / "chapters").glob("*.md"))
-    exclamations = 0
-    bold_spans = 0
-    for ch in chapter_files:
-        txt = strip_nav(ch.read_text(encoding="utf-8"))
-        exclamations += txt.count("！")
-        bold_spans += len(re.findall(r"\*\*[^*]+\*\*", txt))
-
-    ref_file = REPO_DIR / "appendices/appendix-c-notes-and-sources.md"
-    ref_anchors = re.findall(r'<a id="(ref-\d+)"></a>', ref_file.read_text(encoding="utf-8"))
-
     if errors:
         for err in errors:
             print(f"[ERROR] {err}", file=sys.stderr)
         sys.exit(1)
-
-    print(
-        f"Editorial audit passed: {len(chapter_files)} chapter files, "
-        f"{len(ref_anchors)} reference groups, {exclamations} full-width exclamation marks, "
-        f"{bold_spans} bold spans across main chapters."
-    )
 
 
 def build_full_book() -> pathlib.Path:
@@ -128,22 +112,24 @@ def build_full_book() -> pathlib.Path:
         cleaned = strip_nav(src_path.read_text(encoding="utf-8"))
         cleaned = rewrite_links_for_single_file(cleaned, file_to_anchor)
         body_blocks.append(
-            f'<a id="{anchor}"></a>\n\n{cleaned}\n\n[↑ 返回目录](#book-top)'
+            f'<a id="{anchor}"></a>\n\n{cleaned}\n\n[↑ 返回全书总目录](#book-top)'
         )
 
     header = """<a id="book-top"></a>
 
-# 答案之后
+# 认知胰岛素抵抗：智力充裕时代的心智代谢与高膳食纤维 AI
 
-**AI 时代，我们怎样保住判断力**
+**当答案比饥饿更容易解除，人类如何保卫独立判断、创造力与自我修正的能力？**
 
-作者：**王晖** · 2026 年 12 月修订版（单文件全书合集）
+作者：**王晖** · 2026 年 12 月（单文件全书合集版）
 
-> 答案几秒钟就有了。你怎么知道自己想明白了？
+> 工业化让许多人即使很少运动，也能获得充足的热量；生成式 AI 让人即使很少亲自推演，也能获得一份体面的分析。  
+> 前一种变化让我们在付出几代人代谢疾病的代价后才意识到：**肌肉做功有独立于获取食物的生理价值。**  
+> 后一种变化正在不到半代人的时间里迫使我们追问：**思考的摩擦过程中，究竟有哪些东西是“直接拿到一份正确答案”永远无法替代的？**
 
 ---
 
-## 目录
+## 全书总目录
 """
 
     full_content = (
